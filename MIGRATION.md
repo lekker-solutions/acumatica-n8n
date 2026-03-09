@@ -1,8 +1,8 @@
-# Migration Guide: v1.x → v2.0.0
+# Migration Guide: n8n-nodes-acumatica → n8n-nodes-acumatica-forms
 
 ## Overview
 
-v2.0.0 is a **breaking change** that replaces JSON-based input with dynamic form fields generated from the Acumatica OpenAPI schema. Users must reconfigure existing workflows.
+`n8n-nodes-acumatica-forms` (v2.0.0) is an enhanced fork that replaces JSON-based input with dynamic form fields generated from the Acumatica OpenAPI schema. Users migrating from the original `n8n-nodes-acumatica` package must reconfigure existing workflows.
 
 ## What Changed
 
@@ -10,12 +10,12 @@ v2.0.0 is a **breaking change** that replaces JSON-based input with dynamic form
 
 Previously, you had to prepare a JSON payload in a Code or Set node before calling the Acumatica node:
 
-**Before (v1.x):**
+**Before (n8n-nodes-acumatica):**
 ```
 [Code Node] → build JSON body → [Acumatica Node (operation: upsert)]
 ```
 
-**After (v2.0.0):**
+**After (n8n-nodes-acumatica-forms):**
 ```
 [Acumatica Node (resource: SalesOrder, operation: upsert, fields: ...)]
 ```
@@ -30,7 +30,7 @@ OData query parameters are now generated from dedicated filter fields in the UI 
 
 ## Migration Steps
 
-1. **Install v2.0.0:** `npm install n8n-nodes-acumatica@2.0.0`
+1. **Install the new package:** `npm install n8n-nodes-acumatica-forms`
 
 2. **Open each affected workflow** in the n8n editor.
 
@@ -107,15 +107,19 @@ In the Acumatica node, expand the `Bill To Address` fixedCollection and fill in 
 **After:**
 In the Acumatica node, use the `Details` fixedCollection with `multipleValues: true` to add line items.
 
-## Keeping v1.x Nodes Available
+## Using Both Packages
 
-If you cannot migrate all workflows immediately, you can pin to the previous version:
+If you cannot migrate all workflows immediately, you can use both packages side-by-side:
 
 ```bash
-npm install n8n-nodes-acumatica@1.x
+# Keep the original JSON-based package
+npm install n8n-nodes-acumatica
+
+# Install the new form-based package
+npm install n8n-nodes-acumatica-forms
 ```
 
-Note: v1.x will not receive further updates. Plan to migrate to v2.0.0 as soon as possible.
+Both packages can coexist in your n8n instance.
 
 ## Known Limitations
 

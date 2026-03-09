@@ -1,6 +1,6 @@
-# n8n-nodes-acumatica
+# n8n-nodes-acumatica-forms
 
-n8n community nodes for Acumatica ERP API integration.
+n8n community nodes for Acumatica ERP API integration with form-based inputs.
 
 **v2.0.0** introduces dynamic form fields generated from the Acumatica OpenAPI schema — no more JSON payloads required.
 
@@ -12,7 +12,7 @@ Install via n8n Community Nodes:
 
 1. Go to Settings → Community Nodes
 2. Click "Install"
-3. Enter `n8n-nodes-acumatica`
+3. Enter `n8n-nodes-acumatica-forms`
 
 ## Credentials
 
@@ -71,7 +71,7 @@ Expand the **Details** fixedCollection to add line items with Inventory ID, Quan
 
 ```bash
 # Clone the repo
-git clone https://github.com/lekker-solutions/n8n-nodes-acumatica.git
+git clone https://github.com/Dgies1/n8n-nodes-acumatica.git
 cd n8n-nodes-acumatica
 
 # Install dependencies
@@ -83,7 +83,7 @@ npm run build
 # Link to local n8n for testing
 npm link
 cd ~/.n8n/nodes
-npm link n8n-nodes-acumatica
+npm link n8n-nodes-acumatica-forms
 
 # Restart n8n
 n8n start
@@ -97,15 +97,15 @@ n8n start
 - **No client-side field dependencies:** Fields cannot conditionally appear based on other field values (n8n limitation for community nodes).
 - **Value wrappers always applied:** All field values are wrapped in `{ value: x }` format. Do not wrap values manually.
 
-## Rollback to v1.x
+## Alternative: JSON-based Package
 
-If you need to revert to the JSON-based approach:
+If you prefer the original JSON-based approach, use the original package:
 
 ```bash
-npm install n8n-nodes-acumatica@1.x
+npm install n8n-nodes-acumatica
 ```
 
-See [MIGRATION.md](MIGRATION.md) for the full migration guide.
+This package (`n8n-nodes-acumatica-forms`) provides form-based inputs as an alternative.
 
 ## Testing
 

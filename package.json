@@ -1,7 +1,7 @@
 {
-  "name": "n8n-nodes-acumatica",
+  "name": "n8n-nodes-acumatica-forms",
   "version": "2.0.0",
-  "description": "n8n community nodes for Acumatica ERP API",
+  "description": "n8n community nodes for Acumatica ERP API with form-based inputs (enhanced fork)",
   "license": "MIT",
   "homepage": "https://github.com/Dgies1/n8n-nodes-acumatica",
   "author": {
