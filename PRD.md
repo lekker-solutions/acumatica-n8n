@@ -91,13 +91,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a user, I want dedicated UI fields for common filters when doing getList operations so I can query data without writing OData syntax.
 
 **Acceptance Criteria:**
-- [ ] Create `src/generators/FilterGenerator.ts`
-- [ ] For each resource, identify commonly filterable fields (CustomerID, OrderNbr, Date, Status, etc.)
-- [ ] Generate filter fields shown only when operation is "getList"
-- [ ] Include operators: equals, contains, greater than, less than, between (for dates/numbers)
-- [ ] Generate `$filter` OData string from selected filter values
-- [ ] Maintain support for custom `$filter` input field for advanced users
-- [ ] Typecheck passes
+- [x] Create `src/generators/FilterGenerator.ts`
+- [x] For each resource, identify commonly filterable fields (CustomerID, OrderNbr, Date, Status, etc.)
+- [x] Generate filter fields shown only when operation is "getList"
+- [x] Include operators: equals, contains, greater than, less than, between (for dates/numbers)
+- [x] Generate `$filter` OData string from selected filter values
+- [x] Maintain support for custom `$filter` input field for advanced users
+- [x] Typecheck passes
 
 ### US-007: Create build-time field generation script
 **Description:** As a developer, I need a build script that generates all field properties from swagger.json so the node has static properties at runtime.
