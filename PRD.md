@@ -126,13 +126,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to update the node's execute function to read typed parameters instead of expecting JSON input so the new fields work correctly.
 
 **Acceptance Criteria:**
-- [ ] Remove fallback to `items[i].json` for body data
-- [ ] Build request body from typed node parameters (e.g., `this.getNodeParameter('CustomerID', i)`)
-- [ ] Handle nested objects by reading fixedCollection values
-- [ ] Handle arrays by reading fixedCollection with multipleValues
-- [ ] Maintain support for `id` parameter and resource-specific query params
-- [ ] Remove special `_filter`, `_top`, `_select` input item support (use generated filter fields instead)
-- [ ] Typecheck passes
+- [x] Remove fallback to `items[i].json` for body data
+- [x] Build request body from typed node parameters (e.g., `this.getNodeParameter('CustomerID', i)`)
+- [x] Handle nested objects by reading fixedCollection values
+- [x] Handle arrays by reading fixedCollection with multipleValues
+- [x] Maintain support for `id` parameter and resource-specific query params
+- [x] Remove special `_filter`, `_top`, `_select` input item support (use generated filter fields instead)
+- [x] Typecheck passes
 
 ### US-010: Generate proper field display names and descriptions
 **Description:** As a user, I want field labels that are human-readable and helpful descriptions so I know what to enter.
