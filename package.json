@@ -22,7 +22,8 @@
   "scripts": {
     "prebuild": "npx tsx scripts/generate-fields.ts",
     "build": "tsc && gulp build:icons",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "npx tsx --test tests/**/*.test.ts"
   },
   "files": [
     "dist"

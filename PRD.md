@@ -193,14 +193,14 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a QA engineer, I need to verify field generation works correctly for critical Acumatica resources so users can accomplish common tasks.
 
 **Acceptance Criteria:**
-- [ ] Test SalesOrder: verify Details array fixedCollection with line items
-- [ ] Test Customer: verify nested BillToAddress object fields
-- [ ] Test Invoice: verify all simple fields and nested objects
-- [ ] Test getList with generated filters for SalesOrder (filter by CustomerID, Date range)
-- [ ] Test upsert operation populates correct request body structure
-- [ ] Verify all generated fields have proper displayNames and descriptions
-- [ ] Build succeeds without errors
-- [ ] Typecheck passes
+- [x] Test SalesOrder: verify Details array fixedCollection with line items
+- [x] Test Customer: verify nested BillToAddress object fields
+- [x] Test Invoice: verify all simple fields and nested objects
+- [x] Test getList with generated filters for SalesOrder (filter by CustomerID, Date range)
+- [x] Test upsert operation populates correct request body structure
+- [x] Verify all generated fields have proper displayNames and descriptions
+- [x] Build succeeds without errors
+- [x] Typecheck passes
 
 ### US-016: Create rollback strategy and testing plan
 **Description:** As a maintainer, I need a rollback plan and testing checklist so we can safely deploy v2.0.0.

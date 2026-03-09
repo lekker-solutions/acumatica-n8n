@@ -178,6 +178,34 @@
   - Most Acumatica value wrapper $refs don't have min/max/maxLength in the swagger - these constraints come from direct primitive type schemas
 ---
 
+## Iteration 14 - US-014: Optimize displayOptions for performance
+- Added `groupFieldsIntoSections(fieldProps, resource, operations)` to `scripts/generate-fields.ts`
+- Logic: required fields + fixedCollections stay top-level; optional simple fields go into a `type: 'collection'` named `additionalFields` with `placeholder: 'Add Field'`
+- Updated `buildBody()` in `ACM_Default_23_200_001.node.ts` to handle `collection` type: reads `getNodeParameter('additionalFields', i, {})`, iterates keys, wraps each in `{ value: x }`
+- Generated properties count reduced from ~4326 to ~2591 per version (~40% reduction)
+- displayOptions already used exact string array matches (criteria 1 & 2 were already met)
+- Files changed: `scripts/generate-fields.ts`, `src/nodes/ACM_Default_23_200_001/ACM_Default_23_200_001.node.ts`, all three `generated-properties.ts` files regenerated
+- Typecheck passes
+- Learnings for future iterations:
+  - n8n `collection` type: `getNodeParameter('collectionName', i, {})` returns `Record<string, any>` with only user-filled fields
+  - Child options in a `collection` must NOT have `displayOptions` (parent collection controls visibility)
+  - `{ displayOptions: _displayOptions, ...fieldBase }` destructuring cleanly strips displayOptions for collection children
+  - Property count reduction comes from merging N optional fields into 1 collection per resource/operation
+---
+
+## Iteration 15 - US-015: Test field generation with key resources
+- Created `tests/field-generation.test.ts` with 42 tests using Node's built-in `node:test` runner
+- Added `"test": "npx tsx --test tests/**/*.test.ts"` script to package.json
+- Tests cover: SalesOrder Details array fixedCollection, Customer BillingContact nested object, Invoice simple/nested fields, SalesOrder getList filters, OData filter builder, display names and descriptions
+- All 42 tests pass; build and typecheck both pass
+- Files changed: `tests/field-generation.test.ts`, `package.json`, `PRD.md`, `progress.txt`
+- Learnings for future iterations:
+  - Node v24 built-in `node:test` + `npx tsx --test` works with no new dependencies
+  - Nested fixedCollection child values (arrays/objects inside fixedCollections) may not have descriptions - only assert descriptions on simple type children
+  - Test data: Customer has BillingContact (object, multipleValues: false), Contacts (array), 52 simple fields; SalesOrder has Details (array, 61 child fields), 54 filter properties; Invoice has 31 generated props
+  - `import.meta.dirname` is available in tsx ESM mode; `__dirname` is available in CommonJS mode — test uses `?? __dirname` for safety
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`
