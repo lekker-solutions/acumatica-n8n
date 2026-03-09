@@ -80,12 +80,12 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to generate n8n `fixedCollection` with multiple values for arrays like SalesOrder.Details so users can add multiple line items.
 
 **Acceptance Criteria:**
-- [ ] Detect array properties (type: array)
-- [ ] Generate `fixedCollection` with `typeOptions.multipleValues: true`
-- [ ] Use array item schema to generate fields for each element
-- [ ] Support arrays of objects (most common) and arrays of primitives
-- [ ] Add "Add Item" button behavior via n8n conventions
-- [ ] Typecheck passes
+- [x] Detect array properties (type: array)
+- [x] Generate `fixedCollection` with `typeOptions.multipleValues: true`
+- [x] Use array item schema to generate fields for each element
+- [x] Support arrays of objects (most common) and arrays of primitives
+- [x] Add "Add Item" button behavior via n8n conventions
+- [x] Typecheck passes
 
 ### US-006: Generate resource-specific filter fields
 **Description:** As a user, I want dedicated UI fields for common filters when doing getList operations so I can query data without writing OData syntax.

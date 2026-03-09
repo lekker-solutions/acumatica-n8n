@@ -35,6 +35,38 @@
   - `resolveRef` is exported for use by FieldGenerator when resolving property schemas
 ---
 
+## Iteration 4 - US-004: Generate fixedCollection for nested objects
+- Extended `FieldGenerator.ts` with `isObjectField`, `generateObjectField`, `buildSimpleFieldBase` helpers
+- `buildSimpleFieldBase` generates INodeProperties without displayOptions (for nested use)
+- `generateSimpleField` now calls `buildSimpleFieldBase` and adds displayOptions
+- `generateObjectField(field, resource, ops, doc, depth)` resolves $refs, extracts child fields, recurses up to depth 5
+- `generateFieldProperties` now includes object fields alongside simple fields
+- Added `EXCLUDED_NESTED_FIELDS` local set to skip framework fields in nested schemas
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - Object detection: non-value-wrapper $ref → resolve → check type/properties/allOf; or direct type:'object'
+  - Child fields from nested objects do NOT get displayOptions (only top-level fixedCollection does)
+  - allOf inside resolved schema is handled inline in `generateObjectField` (merges properties)
+  - US-005 should add `isArrayField` check and `generateArrayField` following same pattern
+  - `generateFieldProperties` has a clear extension point: add `else if (isArrayField(...))` branch
+---
+
+## Iteration 5 - US-005: Generate fixedCollection for arrays
+- Extended `FieldGenerator.ts` with `isArrayField`, `generateArrayField`
+- `isArrayField` returns true for fields with `type: 'array'` (no $ref check needed since $ref schemas don't have type)
+- `generateArrayField(field, resource, ops, doc, depth)` resolves item schema, extracts child fields for objects or generates single 'value' field for primitives
+- Uses `typeOptions: { multipleValues: true }` for all array fixedCollections
+- Singularizes displayName for the option group (strips trailing 's', or adds ' Item')
+- Updated `generateObjectField` to also recurse into array children (was TODO for US-005)
+- Updated `generateFieldProperties` with `else if (isArrayField(...))` branch
+- Must use `OpenAPIV3.ArraySchemaObject` cast (not `SchemaObject`) to access `items` - `SchemaObject` is a union with `NonArraySchemaObject` which lacks `items`
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - `OpenAPIV3.SchemaObject` is `ArraySchemaObject | NonArraySchemaObject`; to access `items`, cast to `ArraySchemaObject`
+  - Array detection is straightforward: check `s.type === 'array'` on non-$ref schemas
+  - allOf within array item schemas follows the same merge pattern as objects
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`

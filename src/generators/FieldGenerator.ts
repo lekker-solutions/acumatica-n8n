@@ -163,6 +163,138 @@ export function generateSimpleField(
 }
 
 /**
+ * Detect whether a field is an array type.
+ */
+export function isArrayField(field: ParsedField): boolean {
+	const { schema } = field;
+	if ('$ref' in schema) return false;
+	const s = schema as OpenAPIV3.SchemaObject;
+	return s.type === 'array';
+}
+
+/**
+ * Generate an n8n fixedCollection INodeProperties for an array field.
+ * Returns null if the field is not an array type.
+ *
+ * @param field - The array field to generate for
+ * @param resource - The resource name (for top-level displayOptions only)
+ * @param operations - The operations (for top-level displayOptions only)
+ * @param openApiDoc - The full OpenAPI document (for resolving $refs)
+ * @param depth - Current recursion depth
+ */
+export function generateArrayField(
+	field: ParsedField,
+	resource: string,
+	operations: string[],
+	openApiDoc: OpenAPIV3.Document,
+	depth: number = 0,
+): INodeProperties | null {
+	if (depth > 5) return null;
+	if (!isArrayField(field)) return null;
+
+	const s = field.schema as OpenAPIV3.ArraySchemaObject;
+	const items = s.items as OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject | undefined;
+	if (!items) return null;
+
+	// Resolve the item schema
+	let itemSchema: OpenAPIV3.SchemaObject | null = null;
+	if ('$ref' in items) {
+		itemSchema = resolveRef((items as OpenAPIV3.ReferenceObject).$ref, openApiDoc);
+	} else {
+		itemSchema = items as OpenAPIV3.SchemaObject;
+	}
+
+	if (!itemSchema) return null;
+
+	// Generate child fields from the item schema
+	const values: INodeProperties[] = [];
+
+	if (itemSchema.type === 'object' || itemSchema.properties || itemSchema.allOf) {
+		// Array of objects - extract and generate child fields
+		let childFields: ParsedField[] = [];
+
+		if (itemSchema.allOf) {
+			const mergedProperties: Record<string, OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject> = {};
+			const mergedRequired: string[] = [];
+			for (const entry of itemSchema.allOf) {
+				let entrySchema: OpenAPIV3.SchemaObject | null;
+				if ('$ref' in entry) {
+					entrySchema = resolveRef((entry as OpenAPIV3.ReferenceObject).$ref, openApiDoc);
+				} else {
+					entrySchema = entry as OpenAPIV3.SchemaObject;
+				}
+				if (!entrySchema) continue;
+				const props = (entrySchema.properties as Record<string, OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject>) ?? {};
+				Object.assign(mergedProperties, props);
+				mergedRequired.push(...(entrySchema.required ?? []));
+			}
+			childFields = extractChildFields({ type: 'object', properties: mergedProperties, required: mergedRequired });
+		} else {
+			childFields = extractChildFields(itemSchema);
+		}
+
+		for (const child of childFields) {
+			if (isSimpleField(child, openApiDoc)) {
+				const simpleProp = buildSimpleFieldBase(child, openApiDoc);
+				if (simpleProp) values.push(simpleProp);
+			} else if (isObjectField(child, openApiDoc)) {
+				const nestedProp = generateObjectField(child, resource, operations, openApiDoc, depth + 1);
+				if (nestedProp) values.push(nestedProp);
+			} else if (isArrayField(child)) {
+				const nestedProp = generateArrayField(child, resource, operations, openApiDoc, depth + 1);
+				if (nestedProp) values.push(nestedProp);
+			}
+		}
+	} else {
+		// Array of primitives - generate a single "value" field
+		const primitiveField: ParsedField = {
+			name: 'value',
+			schema: itemSchema,
+			required: false,
+			description: field.description,
+		};
+		const simpleProp = buildSimpleFieldBase(primitiveField, openApiDoc);
+		if (simpleProp) values.push(simpleProp);
+	}
+
+	if (values.length === 0) return null;
+
+	const displayName = toDisplayName(field.name);
+	const itemName = field.name.charAt(0).toLowerCase() + field.name.slice(1);
+	// Singularize: strip trailing 's' if present for the item label
+	const itemDisplayName = displayName.endsWith('s') ? displayName.slice(0, -1) : displayName + ' Item';
+
+	const prop: INodeProperties = {
+		displayName,
+		name: field.name,
+		type: 'fixedCollection',
+		typeOptions: { multipleValues: true },
+		default: {},
+		options: [
+			{
+				displayName: itemDisplayName,
+				name: itemName,
+				values,
+			},
+		],
+	};
+
+	if (field.description) prop.description = field.description;
+
+	// Only add displayOptions at the top level
+	if (depth === 0) {
+		prop.displayOptions = {
+			show: {
+				resource: [resource],
+				operation: operations,
+			},
+		};
+	}
+
+	return prop;
+}
+
+/**
  * Detect whether a field is a nested object (not a value wrapper, not a primitive, not an array).
  */
 export function isObjectField(
@@ -273,8 +405,10 @@ export function generateObjectField(
 		} else if (isObjectField(child, openApiDoc)) {
 			const nestedProp = generateObjectField(child, resource, operations, openApiDoc, depth + 1);
 			if (nestedProp) values.push(nestedProp);
+		} else if (isArrayField(child)) {
+			const nestedProp = generateArrayField(child, resource, operations, openApiDoc, depth + 1);
+			if (nestedProp) values.push(nestedProp);
 		}
-		// Arrays inside objects are handled by US-005
 	}
 
 	if (values.length === 0) return null;
@@ -339,8 +473,7 @@ export function generateSimpleFieldProperties(
 
 /**
  * Generate n8n INodeProperties for all fields in a ParsedSchema.
- * Generates simple fields and fixedCollection for nested objects.
- * Array fields (US-005) are not yet included.
+ * Generates simple fields, fixedCollection for nested objects, and fixedCollection (multipleValues) for arrays.
  *
  * @param parsedSchema - The parsed resource schema
  * @param resource - The resource name for displayOptions
@@ -361,8 +494,10 @@ export function generateFieldProperties(
 		} else if (isObjectField(field, parsedSchema.openApiDoc)) {
 			const prop = generateObjectField(field, resource, operations, parsedSchema.openApiDoc, 0);
 			if (prop) result.push(prop);
+		} else if (isArrayField(field)) {
+			const prop = generateArrayField(field, resource, operations, parsedSchema.openApiDoc, 0);
+			if (prop) result.push(prop);
 		}
-		// Arrays (US-005) not yet handled
 	}
 
 	return result;
