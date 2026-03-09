@@ -69,12 +69,12 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to generate n8n `fixedCollection` properties for nested objects like SalesOrder.BillToAddress so users can edit structured data.
 
 **Acceptance Criteria:**
-- [ ] Detect nested object properties (type: object, not $ref to value types)
-- [ ] Generate `fixedCollection` with `typeOptions.multipleValues: false`
-- [ ] Recursively generate fields for nested object properties
-- [ ] Support 3+ levels of nesting
-- [ ] Add proper `displayOptions` to show only when parent resource+operation selected
-- [ ] Typecheck passes
+- [x] Detect nested object properties (type: object, not $ref to value types)
+- [x] Generate `fixedCollection` with `typeOptions.multipleValues: false`
+- [x] Recursively generate fields for nested object properties
+- [x] Support 3+ levels of nesting
+- [x] Add proper `displayOptions` to show only when parent resource+operation selected
+- [x] Typecheck passes
 
 ### US-005: Generate fixedCollection for arrays
 **Description:** As a developer, I need to generate n8n `fixedCollection` with multiple values for arrays like SalesOrder.Details so users can add multiple line items.

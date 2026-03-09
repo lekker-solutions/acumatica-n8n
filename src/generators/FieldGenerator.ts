@@ -3,6 +3,8 @@ import { OpenAPIV3 } from 'openapi-types';
 import { extractRefName, isValueWrapperRef, getValueWrapperType } from './TypeMapper';
 import { ParsedField, ParsedSchema, resolveRef } from './SchemaParser';
 
+const EXCLUDED_NESTED_FIELDS = new Set(['id', 'rowNumber', 'note', 'custom', 'error', 'files', '_links']);
+
 /**
  * Convert a PascalCase or camelCase property name to a human-readable display name.
  * Examples:
@@ -46,13 +48,11 @@ export function isSimpleField(
 }
 
 /**
- * Generate an n8n INodeProperties definition for a simple field.
+ * Build the core INodeProperties for a simple field (without displayOptions).
  * Returns null if the field is not a simple type.
  */
-export function generateSimpleField(
+function buildSimpleFieldBase(
 	field: ParsedField,
-	resource: string,
-	operations: string[],
 	openApiDoc: OpenAPIV3.Document,
 ): INodeProperties | null {
 	if (!isSimpleField(field, openApiDoc)) return null;
@@ -60,13 +60,6 @@ export function generateSimpleField(
 	const { schema } = field;
 	const displayName = toDisplayName(field.name);
 	const description = field.description;
-
-	const displayOptions: INodeProperties['displayOptions'] = {
-		show: {
-			resource: [resource],
-			operation: operations,
-		},
-	};
 
 	// Handle $ref to value wrapper
 	if ('$ref' in schema) {
@@ -83,7 +76,6 @@ export function generateSimpleField(
 			name: field.name,
 			type,
 			default: defaultValue,
-			displayOptions,
 		};
 		if (description) prop.description = description;
 		if (field.required) prop.required = true;
@@ -103,7 +95,6 @@ export function generateSimpleField(
 				name: String(value),
 				value,
 			})),
-			displayOptions,
 		};
 		if (description ?? s.description) prop.description = description ?? s.description;
 		if (field.required) prop.required = true;
@@ -143,10 +134,181 @@ export function generateSimpleField(
 		name: field.name,
 		type,
 		default: defaultValue,
-		displayOptions,
 	};
 	if (description ?? s.description) prop.description = description ?? s.description;
 	if (field.required) prop.required = true;
+	return prop;
+}
+
+/**
+ * Generate an n8n INodeProperties definition for a simple field.
+ * Returns null if the field is not a simple type.
+ */
+export function generateSimpleField(
+	field: ParsedField,
+	resource: string,
+	operations: string[],
+	openApiDoc: OpenAPIV3.Document,
+): INodeProperties | null {
+	const base = buildSimpleFieldBase(field, openApiDoc);
+	if (!base) return null;
+
+	base.displayOptions = {
+		show: {
+			resource: [resource],
+			operation: operations,
+		},
+	};
+	return base;
+}
+
+/**
+ * Detect whether a field is a nested object (not a value wrapper, not a primitive, not an array).
+ */
+export function isObjectField(
+	field: ParsedField,
+	openApiDoc: OpenAPIV3.Document,
+): boolean {
+	const { schema } = field;
+
+	if ('$ref' in schema) {
+		const refName = extractRefName((schema as OpenAPIV3.ReferenceObject).$ref);
+		// Value wrappers are simple, not objects
+		if (isValueWrapperRef(refName)) return false;
+		// Any other $ref is a nested object
+		const resolved = resolveRef((schema as OpenAPIV3.ReferenceObject).$ref, openApiDoc);
+		return resolved !== null && (resolved.type === 'object' || !!resolved.properties || !!resolved.allOf);
+	}
+
+	const s = schema as OpenAPIV3.SchemaObject;
+	return s.type === 'object' && !s.enum;
+}
+
+/**
+ * Extract ParsedFields from a SchemaObject's properties.
+ */
+function extractChildFields(
+	schema: OpenAPIV3.SchemaObject,
+): ParsedField[] {
+	const properties = (schema.properties as Record<string, OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject>) ?? {};
+	const requiredSet = new Set(schema.required ?? []);
+
+	return Object.entries(properties)
+		.filter(([name]) => !EXCLUDED_NESTED_FIELDS.has(name))
+		.map(([name, propSchema]) => {
+			const description = !('$ref' in propSchema)
+				? (propSchema as OpenAPIV3.SchemaObject).description
+				: undefined;
+			return {
+				name,
+				schema: propSchema,
+				required: requiredSet.has(name),
+				description,
+			};
+		});
+}
+
+/**
+ * Generate an n8n fixedCollection INodeProperties for a nested object field.
+ * Returns null if the field is not a nested object type.
+ *
+ * @param field - The field to generate for
+ * @param resource - The resource name (for top-level displayOptions only)
+ * @param operations - The operations (for top-level displayOptions only)
+ * @param openApiDoc - The full OpenAPI document (for resolving $refs)
+ * @param depth - Current recursion depth (0 = top-level, increment for nested)
+ */
+export function generateObjectField(
+	field: ParsedField,
+	resource: string,
+	operations: string[],
+	openApiDoc: OpenAPIV3.Document,
+	depth: number = 0,
+): INodeProperties | null {
+	if (depth > 5) return null; // guard against infinite recursion
+
+	if (!isObjectField(field, openApiDoc)) return null;
+
+	// Resolve the schema for this object field
+	let objSchema: OpenAPIV3.SchemaObject | null = null;
+
+	if ('$ref' in field.schema) {
+		objSchema = resolveRef((field.schema as OpenAPIV3.ReferenceObject).$ref, openApiDoc);
+	} else {
+		const s = field.schema as OpenAPIV3.SchemaObject;
+		if (s.type === 'object') objSchema = s;
+	}
+
+	if (!objSchema) return null;
+
+	// Handle allOf in the resolved schema
+	let childFields: ParsedField[] = [];
+	if (objSchema.allOf) {
+		const mergedProperties: Record<string, OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject> = {};
+		const mergedRequired: string[] = [];
+		for (const entry of objSchema.allOf) {
+			let entrySchema: OpenAPIV3.SchemaObject | null;
+			if ('$ref' in entry) {
+				entrySchema = resolveRef((entry as OpenAPIV3.ReferenceObject).$ref, openApiDoc);
+			} else {
+				entrySchema = entry as OpenAPIV3.SchemaObject;
+			}
+			if (!entrySchema) continue;
+			const props = (entrySchema.properties as Record<string, OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject>) ?? {};
+			Object.assign(mergedProperties, props);
+			mergedRequired.push(...(entrySchema.required ?? []));
+		}
+		const merged: OpenAPIV3.SchemaObject = { type: 'object', properties: mergedProperties, required: mergedRequired };
+		childFields = extractChildFields(merged);
+	} else {
+		childFields = extractChildFields(objSchema);
+	}
+
+	// Generate child INodeProperties recursively
+	const values: INodeProperties[] = [];
+	for (const child of childFields) {
+		if (isSimpleField(child, openApiDoc)) {
+			const simpleProp = buildSimpleFieldBase(child, openApiDoc);
+			if (simpleProp) values.push(simpleProp);
+		} else if (isObjectField(child, openApiDoc)) {
+			const nestedProp = generateObjectField(child, resource, operations, openApiDoc, depth + 1);
+			if (nestedProp) values.push(nestedProp);
+		}
+		// Arrays inside objects are handled by US-005
+	}
+
+	if (values.length === 0) return null;
+
+	const displayName = toDisplayName(field.name);
+	const collectionName = field.name.charAt(0).toLowerCase() + field.name.slice(1);
+
+	const prop: INodeProperties = {
+		displayName,
+		name: field.name,
+		type: 'fixedCollection',
+		typeOptions: { multipleValues: false },
+		default: {},
+		options: [
+			{
+				displayName,
+				name: collectionName,
+				values,
+			},
+		],
+	};
+
+	if (field.description) prop.description = field.description;
+
+	// Only add displayOptions at the top level
+	if (depth === 0) {
+		prop.displayOptions = {
+			show: {
+				resource: [resource],
+				operation: operations,
+			},
+		};
+	}
+
 	return prop;
 }
 
@@ -177,8 +339,8 @@ export function generateSimpleFieldProperties(
 
 /**
  * Generate n8n INodeProperties for all fields in a ParsedSchema.
- * Currently generates simple fields only; US-004 and US-005 will extend this
- * to include object (fixedCollection) and array fields.
+ * Generates simple fields and fixedCollection for nested objects.
+ * Array fields (US-005) are not yet included.
  *
  * @param parsedSchema - The parsed resource schema
  * @param resource - The resource name for displayOptions
@@ -190,5 +352,18 @@ export function generateFieldProperties(
 	resource: string,
 	operations: string[],
 ): INodeProperties[] {
-	return generateSimpleFieldProperties(parsedSchema, resource, operations);
+	const result: INodeProperties[] = [];
+
+	for (const field of parsedSchema.fields) {
+		if (isSimpleField(field, parsedSchema.openApiDoc)) {
+			const prop = generateSimpleField(field, resource, operations, parsedSchema.openApiDoc);
+			if (prop) result.push(prop);
+		} else if (isObjectField(field, parsedSchema.openApiDoc)) {
+			const prop = generateObjectField(field, resource, operations, parsedSchema.openApiDoc, 0);
+			if (prop) result.push(prop);
+		}
+		// Arrays (US-005) not yet handled
+	}
+
+	return result;
 }
