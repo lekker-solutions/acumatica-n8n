@@ -220,3 +220,15 @@
   - `toDisplayName("CustomerID")` → "Customer ID" (works correctly via regex pair)
   - `generateSimpleField` returns `null` for non-simple fields - callers should filter these out
 ---
+
+## Iteration 16 - US-016: Create rollback strategy and testing plan
+- Created `.n8n/workflows/test-v2.json` with test examples: upsert (PUT), getList with generated filter (GET), getList with custom OData filter (GET), get single record (GET), delete (DELETE)
+- Updated `README.md` with "Known Limitations" section (5 points) and "Rollback to v1.x" and "Testing" sections
+- Pinning to v1.x was already documented in MIGRATION.md; README now cross-references it
+- Files changed: `.n8n/workflows/test-v2.json`, `README.md`, `PRD.md`, `progress.txt`
+- Typecheck passes; all 42 tests pass
+- Learnings for future iterations:
+  - n8n workflow JSON format: `{ name, active, nodes[], connections{}, settings, meta }`
+  - Node `type` uses the camelCase node name from INodeType description: `n8n-nodes-acumatica.acumaticaDefault25200001`
+  - Test workflow imports via Workflows → Import from file in n8n UI
+---

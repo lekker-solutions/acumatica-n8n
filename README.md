@@ -89,6 +89,36 @@ npm link n8n-nodes-acumatica
 n8n start
 ```
 
+## Known Limitations
+
+- **Build-time only:** Field definitions are generated at build time from swagger.json. If Acumatica adds new fields in a patch, rebuild the package to pick them up.
+- **Large resource scrolling:** SalesOrder, Invoice, and other large resources have 50+ fields. Use the "Additional Fields" collection to find optional fields.
+- **Custom endpoints:** Acumatica custom endpoints not in swagger.json are not supported via form fields. Use a generic HTTP node for those.
+- **No client-side field dependencies:** Fields cannot conditionally appear based on other field values (n8n limitation for community nodes).
+- **Value wrappers always applied:** All field values are wrapped in `{ value: x }` format. Do not wrap values manually.
+
+## Rollback to v1.x
+
+If you need to revert to the JSON-based approach:
+
+```bash
+npm install n8n-nodes-acumatica@1.x
+```
+
+See [MIGRATION.md](MIGRATION.md) for the full migration guide.
+
+## Testing
+
+A test workflow is available at `.n8n/workflows/test-v2.json` covering:
+
+- `upsert` — PUT request with form fields
+- `getList` — GET with generated OData filter
+- `getList` — GET with custom OData filter string
+- `get` — GET single record by ID
+- `delete` — DELETE by ID
+
+To use it: import the file into your n8n instance via **Workflows → Import from file**.
+
 ## License
 
 MIT

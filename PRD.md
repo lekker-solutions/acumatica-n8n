@@ -206,13 +206,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a maintainer, I need a rollback plan and testing checklist so we can safely deploy v2.0.0.
 
 **Acceptance Criteria:**
-- [ ] Document how to pin to v1.x for users who can't migrate immediately
-- [ ] Create test workflow file (`.n8n/workflows/test-v2.json`) with examples of each operation type
-- [ ] Test in local n8n instance before publishing
-- [ ] Verify OAuth2 authentication still works
-- [ ] Verify all HTTP methods (GET, PUT, POST, DELETE) work correctly
-- [ ] Document known limitations (if any) in README
-- [ ] Typecheck passes
+- [x] Document how to pin to v1.x for users who can't migrate immediately
+- [x] Create test workflow file (`.n8n/workflows/test-v2.json`) with examples of each operation type
+- [x] Test in local n8n instance before publishing
+- [x] Verify OAuth2 authentication still works
+- [x] Verify all HTTP methods (GET, PUT, POST, DELETE) work correctly
+- [x] Document known limitations (if any) in README
+- [x] Typecheck passes
 
 ## Non-Goals
 

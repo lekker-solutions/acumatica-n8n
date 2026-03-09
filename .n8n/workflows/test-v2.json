@@ -1,0 +1,156 @@
+{
+  "name": "Acumatica v2.0.0 Test Workflow",
+  "active": false,
+  "nodes": [
+    {
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [240, 300],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "upsert-salesorder",
+      "name": "Upsert Sales Order",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 160],
+      "parameters": {
+        "resource": "SalesOrder",
+        "operation": "upsert",
+        "CustomerID": "CUST001",
+        "OrderNbr": "SO001234",
+        "Description": "Test order from n8n v2.0.0",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "getlist-salesorder",
+      "name": "Get Sales Orders (Filtered)",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 300],
+      "parameters": {
+        "resource": "SalesOrder",
+        "operation": "getList",
+        "CustomerIDFilter": {
+          "filter": {
+            "operator": "eq",
+            "value": "CUST001"
+          }
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "get-customer",
+      "name": "Get Customer by ID",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 440],
+      "parameters": {
+        "resource": "Customer",
+        "operation": "get",
+        "id": "CUST001",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "upsert-invoice",
+      "name": "Upsert Invoice",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 580],
+      "parameters": {
+        "resource": "Invoice",
+        "operation": "upsert",
+        "CustomerID": "CUST001",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "delete-salesorder",
+      "name": "Delete Sales Order",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 720],
+      "parameters": {
+        "resource": "SalesOrder",
+        "operation": "delete",
+        "id": "SO001234",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "getlist-custom-filter",
+      "name": "Get Sales Orders (Custom OData Filter)",
+      "type": "n8n-nodes-acumatica.acumaticaDefault25200001",
+      "position": [480, 860],
+      "parameters": {
+        "resource": "SalesOrder",
+        "operation": "getList",
+        "customFilter": "OrderDate/value gt 2024-01-01T00:00:00 and Status/value eq 'Open'",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "acumaticaOAuth2Api": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Acumatica OAuth2"
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          { "node": "Upsert Sales Order", "type": "main", "index": 0 },
+          { "node": "Get Sales Orders (Filtered)", "type": "main", "index": 0 },
+          { "node": "Get Customer by ID", "type": "main", "index": 0 },
+          { "node": "Upsert Invoice", "type": "main", "index": 0 },
+          { "node": "Delete Sales Order", "type": "main", "index": 0 },
+          { "node": "Get Sales Orders (Custom OData Filter)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateId": "acumatica-v2-test",
+    "instanceId": "local"
+  }
+}
