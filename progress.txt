@@ -97,6 +97,18 @@
   - generated-properties.ts uses JSON.stringify to safely serialize nested INodeProperties data
 ---
 
+## Iteration 8 - US-008: Integrate generated properties into node definition
+- Extended `scripts/generate-fields.ts` with `generateDropdownProperties()` that generates resource options dropdown + per-resource operation dropdowns
+- Updated all three node files (23/24/25.200.001) to remove N8NPropertiesBuilder and import `generatedProperties`
+- Files changed: `scripts/generate-fields.ts`, `src/nodes/ACM_Default_23_200_001/ACM_Default_23_200_001.node.ts`, `src/nodes/ACM_Default_24_200_001/ACM_Default_24_200_001.node.ts`, `src/nodes/ACM_Default_25_200_001/ACM_Default_25_200_001.node.ts`, all three `generated-properties.ts` files regenerated
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - Resource dropdown and operation dropdowns must be part of generated-properties.ts (first entries in array)
+  - N8NPropertiesBuilder generates resource dropdown with all tags plus one operation dropdown per resource — replicated this in generateDropdownProperties()
+  - displayOptions for operation dropdowns: `{ show: { resource: ['ResourceName'] } }`
+  - Generated-properties now has ~4326 properties per version (120 dropdown props + field/filter props)
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`

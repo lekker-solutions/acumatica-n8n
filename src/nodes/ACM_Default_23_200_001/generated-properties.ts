@@ -5,6 +5,4894 @@ import { INodeProperties } from 'n8n-workflow';
 
 export const generatedProperties: INodeProperties[] = [
 	{
+		"displayName": "Resource",
+		"name": "resource",
+		"type": "options",
+		"noDataExpression": true,
+		"default": "Account",
+		"options": [
+			{
+				"name": "Account",
+				"value": "Account",
+				"description": "Chart of Accounts (GL202500)"
+			},
+			{
+				"name": "Account Details For Period Inquiry",
+				"value": "AccountDetailsForPeriodInquiry",
+				"description": "Account Details for Period (GL404001)"
+			},
+			{
+				"name": "Account Group",
+				"value": "AccountGroup",
+				"description": "Account Groups (PM201000)"
+			},
+			{
+				"name": "Account Summary Inquiry",
+				"value": "AccountSummaryInquiry",
+				"description": "Account Summary (GL401000)"
+			},
+			{
+				"name": "Activity",
+				"value": "Activity",
+				"description": "Activity (CR306010)"
+			},
+			{
+				"name": "Amazon Store",
+				"value": "AmazonStore",
+				"description": "(BC201020)"
+			},
+			{
+				"name": "Appointment",
+				"value": "Appointment",
+				"description": "(FS300200)"
+			},
+			{
+				"name": "Attribute Definition",
+				"value": "AttributeDefinition",
+				"description": "Attributes (CS205000)"
+			},
+			{
+				"name": "Big Commerce Stores",
+				"value": "BigCommerceStores",
+				"description": "(BC201000)"
+			},
+			{
+				"name": "Bill",
+				"value": "Bill",
+				"description": "Bills and Adjustments (AP301000)"
+			},
+			{
+				"name": "Budget",
+				"value": "Budget",
+				"description": "Budgets (GL302010)"
+			},
+			{
+				"name": "Business Account",
+				"value": "BusinessAccount",
+				"description": "Business Accounts (CR303000)"
+			},
+			{
+				"name": "Carrier",
+				"value": "Carrier",
+				"description": "Carriers (CS207700)"
+			},
+			{
+				"name": "Case",
+				"value": "Case",
+				"description": "Cases (CR306000)"
+			},
+			{
+				"name": "Cash Sale",
+				"value": "CashSale",
+				"description": "Cash Sales (AR304000)"
+			},
+			{
+				"name": "Cash Transaction",
+				"value": "CashTransaction",
+				"description": "Cash Transactions (CA304000)"
+			},
+			{
+				"name": "Change Order",
+				"value": "ChangeOrder",
+				"description": "Change Orders (PM308000)"
+			},
+			{
+				"name": "Change Order Class",
+				"value": "ChangeOrderClass",
+				"description": "Change Order Classes (PM203000)"
+			},
+			{
+				"name": "Check",
+				"value": "Check",
+				"description": "Checks and Payments (AP302000)"
+			},
+			{
+				"name": "Companies Structure",
+				"value": "CompaniesStructure",
+				"description": "Company Branch (CS401000)"
+			},
+			{
+				"name": "Company Financial Period",
+				"value": "CompanyFinancialPeriod",
+				"description": "(GL201100)"
+			},
+			{
+				"name": "Contact",
+				"value": "Contact",
+				"description": "Contacts (CR302000)"
+			},
+			{
+				"name": "Contract Usage",
+				"value": "ContractUsage",
+				"description": "Contract Usage (CT303000)"
+			},
+			{
+				"name": "Cost Code",
+				"value": "CostCode",
+				"description": "(PM209500)"
+			},
+			{
+				"name": "Currency",
+				"value": "Currency",
+				"description": "Currencies (CM202000)"
+			},
+			{
+				"name": "Customer",
+				"value": "Customer",
+				"description": "Customers (AR303000)"
+			},
+			{
+				"name": "Customer Class",
+				"value": "CustomerClass",
+				"description": "Customer Classes (AR201000)"
+			},
+			{
+				"name": "Customer Location",
+				"value": "CustomerLocation",
+				"description": "Customer Locations (AR303020)"
+			},
+			{
+				"name": "Customer Payment Method",
+				"value": "CustomerPaymentMethod",
+				"description": "Customer Payment Methods (AR303010)"
+			},
+			{
+				"name": "Customer Price Class",
+				"value": "CustomerPriceClass",
+				"description": "Customer Price Classes (AR208000)"
+			},
+			{
+				"name": "Deduction Benefit Code",
+				"value": "DeductionBenefitCode",
+				"description": "Deduction and Benefit Codes (PR101060)"
+			},
+			{
+				"name": "Discount",
+				"value": "Discount",
+				"description": "Discounts (AR209500)"
+			},
+			{
+				"name": "Discount Code",
+				"value": "DiscountCode",
+				"description": "Discount Codes (AR209000)"
+			},
+			{
+				"name": "Earning Type Code",
+				"value": "EarningTypeCode",
+				"description": "Earning Type Codes (PR102000)"
+			},
+			{
+				"name": "Email",
+				"value": "Email",
+				"description": "Email Activity (CR306015)"
+			},
+			{
+				"name": "Email Processing",
+				"value": "EmailProcessing",
+				"description": "Emails Pending Processing (SM507000)"
+			},
+			{
+				"name": "Employee",
+				"value": "Employee",
+				"description": "Employees (EP203000)"
+			},
+			{
+				"name": "Employee Payroll Class",
+				"value": "EmployeePayrollClass",
+				"description": "Employee Payroll Class (PR202000)"
+			},
+			{
+				"name": "Employee Payroll Settings",
+				"value": "EmployeePayrollSettings",
+				"description": "Employee Payroll Settings (PR203000)"
+			},
+			{
+				"name": "Event",
+				"value": "Event",
+				"description": "Event (CR306030)"
+			},
+			{
+				"name": "Expense Claim",
+				"value": "ExpenseClaim",
+				"description": "Expense Claim (EP301000)"
+			},
+			{
+				"name": "Expense Receipt",
+				"value": "ExpenseReceipt",
+				"description": "Expense Receipt (EP301020)"
+			},
+			{
+				"name": "External Commitment",
+				"value": "ExternalCommitment",
+				"description": "External Commitments (PM209000)"
+			},
+			{
+				"name": "Financial Period",
+				"value": "FinancialPeriod",
+				"description": "Master Financial Calendar (GL201000)"
+			},
+			{
+				"name": "Financial Year",
+				"value": "FinancialYear",
+				"description": "Financial Year (GL101000)"
+			},
+			{
+				"name": "F O B Point",
+				"value": "FOBPoint",
+				"description": "FOB Points (CS208500)"
+			},
+			{
+				"name": "Inventory Adjustment",
+				"value": "InventoryAdjustment",
+				"description": "Adjustments (IN303000)"
+			},
+			{
+				"name": "Inventory Allocation Inquiry",
+				"value": "InventoryAllocationInquiry",
+				"description": "Inventory Allocation Details (IN402000)"
+			},
+			{
+				"name": "Inventory Issue",
+				"value": "InventoryIssue",
+				"description": "Issues (IN302000)"
+			},
+			{
+				"name": "Inventory Quantity Available",
+				"value": "InventoryQuantityAvailable",
+				"description": "Available Quantity by Inventory Item (SO640590)"
+			},
+			{
+				"name": "Inventory Receipt",
+				"value": "InventoryReceipt",
+				"description": "Receipts (IN301000)"
+			},
+			{
+				"name": "Inventory Summary Inquiry",
+				"value": "InventorySummaryInquiry",
+				"description": "Inventory Summary (IN401000)"
+			},
+			{
+				"name": "Invoice",
+				"value": "Invoice",
+				"description": "Invoices and Memos (AR301000)"
+			},
+			{
+				"name": "Item Class",
+				"value": "ItemClass",
+				"description": "Item Classes (IN201000)"
+			},
+			{
+				"name": "Item Sales Category",
+				"value": "ItemSalesCategory",
+				"description": "Item Sales Categories (IN204060)"
+			},
+			{
+				"name": "Item Warehouse",
+				"value": "ItemWarehouse",
+				"description": "Item Warehouse  Details (IN204500)"
+			},
+			{
+				"name": "Journal Transaction",
+				"value": "JournalTransaction",
+				"description": "Journal Transactions (GL301000)"
+			},
+			{
+				"name": "Kit Assembly",
+				"value": "KitAssembly",
+				"description": "Kit Assembly (IN307000)"
+			},
+			{
+				"name": "Kit Specification",
+				"value": "KitSpecification",
+				"description": "Kit Specifications (IN209500)"
+			},
+			{
+				"name": "Labor Cost Rate",
+				"value": "LaborCostRate",
+				"description": "Labor Rates (PM209900)"
+			},
+			{
+				"name": "Lead",
+				"value": "Lead",
+				"description": "Leads (CR301000)"
+			},
+			{
+				"name": "Ledger",
+				"value": "Ledger",
+				"description": "Ledgers (GL201500)"
+			},
+			{
+				"name": "Lot Serial Class",
+				"value": "LotSerialClass",
+				"description": "Lot/Serial Classes (IN207000)"
+			},
+			{
+				"name": "Non Stock Item",
+				"value": "NonStockItem",
+				"description": "Non-Stock Items (IN202000)"
+			},
+			{
+				"name": "Opportunity",
+				"value": "Opportunity",
+				"description": "Opportunities (CR304000)"
+			},
+			{
+				"name": "Pay Group",
+				"value": "PayGroup",
+				"description": "Pay Groups (PR205000)"
+			},
+			{
+				"name": "Payment",
+				"value": "Payment",
+				"description": "Payments and Applications (AR302000)"
+			},
+			{
+				"name": "Payment Method",
+				"value": "PaymentMethod",
+				"description": "Payment Methods (CA204000)"
+			},
+			{
+				"name": "Pay Period",
+				"value": "PayPeriod",
+				"description": "Pay Periods (PR201000)"
+			},
+			{
+				"name": "Payroll Batch",
+				"value": "PayrollBatch",
+				"description": "Payroll Batches (PR301000)"
+			},
+			{
+				"name": "Payroll Union Local",
+				"value": "PayrollUnionLocal",
+				"description": "Union Locals (PR209700)"
+			},
+			{
+				"name": "Payroll W C C Code",
+				"value": "PayrollWCCCode",
+				"description": "Workers' Compensation Codes (PR209800)"
+			},
+			{
+				"name": "Physical Inventory Count",
+				"value": "PhysicalInventoryCount",
+				"description": "Physical Inventory Count (IN305010)"
+			},
+			{
+				"name": "Physical Inventory Review",
+				"value": "PhysicalInventoryReview",
+				"description": "Physical Inventory Review (IN305000)"
+			},
+			{
+				"name": "Pro Forma Invoice",
+				"value": "ProFormaInvoice",
+				"description": "Pro Forma Invoices (PM307000)"
+			},
+			{
+				"name": "Project",
+				"value": "Project",
+				"description": "Projects (PM301000)"
+			},
+			{
+				"name": "Project Budget",
+				"value": "ProjectBudget",
+				"description": "Project Budget (PM309000)"
+			},
+			{
+				"name": "Project Task",
+				"value": "ProjectTask",
+				"description": "Project Tasks (PM302000)"
+			},
+			{
+				"name": "Project Template",
+				"value": "ProjectTemplate",
+				"description": "Project Templates (PM208000)"
+			},
+			{
+				"name": "Project Template Task",
+				"value": "ProjectTemplateTask",
+				"description": "Project Template Tasks (PM208010)"
+			},
+			{
+				"name": "Project Transaction",
+				"value": "ProjectTransaction",
+				"description": "Project Transactions (PM304000)"
+			},
+			{
+				"name": "P T O Bank",
+				"value": "PTOBank",
+				"description": "PTO Banks (PR204000)"
+			},
+			{
+				"name": "Purchase Order",
+				"value": "PurchaseOrder",
+				"description": "Purchase Orders (PO301000)"
+			},
+			{
+				"name": "Purchase Receipt",
+				"value": "PurchaseReceipt",
+				"description": "Purchase Receipts (PO302000)"
+			},
+			{
+				"name": "Sales Invoice",
+				"value": "SalesInvoice",
+				"description": "Invoices (SO303000)"
+			},
+			{
+				"name": "Sales Order",
+				"value": "SalesOrder",
+				"description": "Sales Orders (SO301000)"
+			},
+			{
+				"name": "Salesperson",
+				"value": "Salesperson",
+				"description": "Salespersons (AR205000)"
+			},
+			{
+				"name": "Sales Prices Inquiry",
+				"value": "SalesPricesInquiry",
+				"description": "Sales Prices (AR202000)"
+			},
+			{
+				"name": "Sales Price Worksheet",
+				"value": "SalesPriceWorksheet",
+				"description": "Sales Price Worksheets (AR202010)"
+			},
+			{
+				"name": "Service Order",
+				"value": "ServiceOrder",
+				"description": "(FS300100)"
+			},
+			{
+				"name": "Shipment",
+				"value": "Shipment",
+				"description": "Shipments (SO302000)"
+			},
+			{
+				"name": "Shipping Box",
+				"value": "ShippingBox",
+				"description": "Boxes (CS207600)"
+			},
+			{
+				"name": "Shipping Term",
+				"value": "ShippingTerm",
+				"description": "Shipping Terms (CS208000)"
+			},
+			{
+				"name": "Shipping Zones",
+				"value": "ShippingZones",
+				"description": "Shipping Zones (CS207510)"
+			},
+			{
+				"name": "Ship Via",
+				"value": "ShipVia",
+				"description": "Ship via Codes (CS207500)"
+			},
+			{
+				"name": "Shopify Store",
+				"value": "ShopifyStore",
+				"description": "(BC201010)"
+			},
+			{
+				"name": "Stock Item",
+				"value": "StockItem",
+				"description": "Stock Items (IN202500)"
+			},
+			{
+				"name": "Storage Details By Location Inquiry",
+				"value": "StorageDetailsByLocationInquiry",
+				"description": "Storage Details by Item Warehouse Location (IN408055)"
+			},
+			{
+				"name": "Storage Details Inquiry",
+				"value": "StorageDetailsInquiry",
+				"description": "Storage Details (IN408050)"
+			},
+			{
+				"name": "Subaccount",
+				"value": "Subaccount",
+				"description": "Subaccounts (GL203000)"
+			},
+			{
+				"name": "Subcontract",
+				"value": "Subcontract",
+				"description": "(SC301000)"
+			},
+			{
+				"name": "Task",
+				"value": "Task",
+				"description": "Task (CR306020)"
+			},
+			{
+				"name": "Tax",
+				"value": "Tax",
+				"description": "Taxes (TX205000)"
+			},
+			{
+				"name": "Tax Category",
+				"value": "TaxCategory",
+				"description": "Tax Categories (TX205500)"
+			},
+			{
+				"name": "Tax Reporting Settings",
+				"value": "TaxReportingSettings",
+				"description": "Reporting Settings (TX205100)"
+			},
+			{
+				"name": "Tax Zone",
+				"value": "TaxZone",
+				"description": "Tax Zones (TX206000)"
+			},
+			{
+				"name": "Template Items",
+				"value": "TemplateItems",
+				"description": "Template Items (IN203000)"
+			},
+			{
+				"name": "Time Entry",
+				"value": "TimeEntry",
+				"description": "Time Entry (PM209100)"
+			},
+			{
+				"name": "Transfer Order",
+				"value": "TransferOrder",
+				"description": "Transfers (IN304000)"
+			},
+			{
+				"name": "Union Local",
+				"value": "UnionLocal",
+				"description": "(PM209700)"
+			},
+			{
+				"name": "Units Of Measure",
+				"value": "UnitsOfMeasure",
+				"description": "Units of Measure (CS203500)"
+			},
+			{
+				"name": "Vendor",
+				"value": "Vendor",
+				"description": "Vendors (AP303000)"
+			},
+			{
+				"name": "Vendor Class",
+				"value": "VendorClass",
+				"description": "Vendor Classes (AP201000)"
+			},
+			{
+				"name": "Vendor Prices Inquiry",
+				"value": "VendorPricesInquiry",
+				"description": "Vendor Prices (AP202000)"
+			},
+			{
+				"name": "Vendor Price Worksheet",
+				"value": "VendorPriceWorksheet",
+				"description": "Vendor Price Worksheets (AP202010)"
+			},
+			{
+				"name": "Warehouse",
+				"value": "Warehouse",
+				"description": "Warehouses (IN204000)"
+			},
+			{
+				"name": "Work Calendar",
+				"value": "WorkCalendar",
+				"description": "Work Calendar (CS209000)"
+			},
+			{
+				"name": "Work Class Compensation Code",
+				"value": "WorkClassCompensationCode",
+				"description": "(PM209800)"
+			},
+			{
+				"name": "Work Location",
+				"value": "WorkLocation",
+				"description": "Work Locations (PR101040)"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Account"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"AccountDetailsForPeriodInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"AccountGroup"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"AccountSummaryInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Activity"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"AmazonStore"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Appointment"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"AttributeDefinition"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"BigCommerceStores"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Bill"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Budget"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"BusinessAccount"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Carrier"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Case"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CashSale"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CashTransaction"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ChangeOrder"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ChangeOrderClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Check"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CompaniesStructure"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CompanyFinancialPeriod"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Contact"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ContractUsage"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CostCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Currency"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Customer"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CustomerClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CustomerLocation"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CustomerPaymentMethod"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"CustomerPriceClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"DeductionBenefitCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Discount"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"DiscountCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"EarningTypeCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Email"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"EmailProcessing"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Employee"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"EmployeePayrollClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"EmployeePayrollSettings"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Event"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ExpenseClaim"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ExpenseReceipt"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ExternalCommitment"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"FinancialPeriod"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"FinancialYear"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"FOBPoint"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventoryAdjustment"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventoryAllocationInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventoryIssue"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventoryQuantityAvailable"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventoryReceipt"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"InventorySummaryInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Invoice"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ItemClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ItemSalesCategory"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ItemWarehouse"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"JournalTransaction"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"KitAssembly"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"KitSpecification"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"LaborCostRate"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Lead"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Ledger"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"LotSerialClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"NonStockItem"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Opportunity"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PayGroup"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Payment"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PaymentMethod"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PayPeriod"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PayrollBatch"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PayrollUnionLocal"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PayrollWCCCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PhysicalInventoryCount"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PhysicalInventoryReview"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProFormaInvoice"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Project"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProjectBudget"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProjectTask"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProjectTemplate"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProjectTemplateTask"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ProjectTransaction"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PTOBank"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PurchaseOrder"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"PurchaseReceipt"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"SalesInvoice"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"SalesOrder"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Salesperson"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"SalesPricesInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"SalesPriceWorksheet"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ServiceOrder"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Shipment"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ShippingBox"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ShippingTerm"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ShippingZones"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ShipVia"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"ShopifyStore"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"StockItem"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"StorageDetailsByLocationInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"StorageDetailsInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Subaccount"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Subcontract"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Task"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Tax"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TaxCategory"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TaxReportingSettings"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TaxZone"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TemplateItems"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TimeEntry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"TransferOrder"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"UnionLocal"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"UnitsOfMeasure"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Vendor"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"VendorClass"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"VendorPricesInquiry"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"VendorPriceWorksheet"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"Warehouse"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"WorkCalendar"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"WorkClassCompensationCode"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
+		"displayName": "Operation",
+		"name": "operation",
+		"type": "options",
+		"noDataExpression": true,
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"WorkLocation"
+				]
+			}
+		},
+		"default": "get",
+		"options": [
+			{
+				"name": "Get",
+				"value": "get",
+				"action": "Get"
+			},
+			{
+				"name": "Delete",
+				"value": "delete",
+				"action": "Delete"
+			},
+			{
+				"name": "Get List",
+				"value": "getList",
+				"action": "Get List"
+			},
+			{
+				"name": "Insert/Update",
+				"value": "upsert",
+				"action": "Insert/Update"
+			}
+		]
+	},
+	{
 		"displayName": "Account CD",
 		"name": "AccountCD",
 		"type": "string",

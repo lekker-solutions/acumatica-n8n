@@ -86,6 +86,76 @@ function getResourceOperations(resource: string, paths: OpenAPIV3.PathsObject): 
 	return Array.from(ops);
 }
 
+// ─── Dropdown generation ──────────────────────────────────────────────────────
+
+const OPERATION_LABELS: Record<string, string> = {
+	getList: 'Get List',
+	get: 'Get',
+	upsert: 'Insert/Update',
+	create: 'Create',
+	delete: 'Delete',
+	action: 'Execute Action',
+};
+
+/**
+ * Generate a human-readable display name for a resource tag.
+ * e.g. "SalesOrder" → "Sales Order"
+ */
+function resourceDisplayName(tagName: string): string {
+	return tagName.replace(/([A-Z])/g, ' $1').trim();
+}
+
+/**
+ * Generate the resource options dropdown and per-resource operation dropdowns.
+ * These are prepended to the generated properties so the node has full dropdown support.
+ */
+function generateDropdownProperties(
+	tags: OpenAPIV3.TagObject[],
+	paths: OpenAPIV3.PathsObject,
+): object[] {
+	const resourceOptions: object[] = [];
+	const operationDropdowns: object[] = [];
+
+	for (const tag of tags) {
+		const resource = tag.name;
+		const operations = getResourceOperations(resource, paths);
+		if (operations.length === 0) continue;
+
+		resourceOptions.push({
+			name: resourceDisplayName(resource),
+			value: resource,
+			description: tag.description ?? '',
+		});
+
+		const opOptions = operations.map((op) => ({
+			name: OPERATION_LABELS[op] ?? op,
+			value: op,
+			action: OPERATION_LABELS[op] ?? op,
+		}));
+
+		operationDropdowns.push({
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: { resource: [resource] } },
+			default: operations[0],
+			options: opOptions,
+		});
+	}
+
+	const resourceDropdown = {
+		displayName: 'Resource',
+		name: 'resource',
+		type: 'options',
+		noDataExpression: true,
+		default: resourceOptions.length > 0 ? (resourceOptions[0] as any).value : '',
+		options: resourceOptions,
+	};
+
+	return [resourceDropdown, ...operationDropdowns];
+}
+
 // ─── Code generation ──────────────────────────────────────────────────────────
 
 /**
@@ -127,7 +197,10 @@ function processVersion(config: VersionConfig): void {
 		throw new Error(`No tags found in swagger.json for ${config.version}`);
 	}
 
-	const allProperties: object[] = [];
+	// Generate resource + operation dropdowns first
+	const dropdownProperties = generateDropdownProperties(openApiDoc.tags, openApiDoc.paths ?? {});
+
+	const allProperties: object[] = [...dropdownProperties];
 	let successCount = 0;
 	let skipCount = 0;
 

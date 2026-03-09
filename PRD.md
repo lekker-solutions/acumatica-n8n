@@ -115,12 +115,12 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to replace the current parser-based properties with generated properties so users see form fields.
 
 **Acceptance Criteria:**
-- [ ] Update `ACM_Default_23_200_001.node.ts` to import from `generated-properties.ts`
-- [ ] Remove `N8NPropertiesBuilder` usage
-- [ ] Replace `properties: properties` with `properties: generatedProperties`
-- [ ] Verify resource and operation dropdowns still work
-- [ ] Verify fields appear/disappear based on displayOptions
-- [ ] Typecheck passes
+- [x] Update `ACM_Default_23_200_001.node.ts` to import from `generated-properties.ts`
+- [x] Remove `N8NPropertiesBuilder` usage
+- [x] Replace `properties: properties` with `properties: generatedProperties`
+- [x] Verify resource and operation dropdowns still work
+- [x] Verify fields appear/disappear based on displayOptions
+- [x] Typecheck passes
 
 ### US-009: Update execute function to use typed parameters
 **Description:** As a developer, I need to update the node's execute function to read typed parameters instead of expecting JSON input so the new fields work correctly.
