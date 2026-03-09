@@ -138,11 +138,11 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a user, I want field labels that are human-readable and helpful descriptions so I know what to enter.
 
 **Acceptance Criteria:**
-- [ ] Convert camelCase/PascalCase to Title Case (e.g., "CustomerID" → "Customer ID", "orderNbr" → "Order Nbr")
-- [ ] Use OpenAPI schema description as field description if present
-- [ ] For fields without descriptions, add generic helpful text (e.g., "CustomerID" → "The unique identifier for the customer")
-- [ ] Mark required fields with `required: true` based on OpenAPI schema
-- [ ] Typecheck passes
+- [x] Convert camelCase/PascalCase to Title Case (e.g., "CustomerID" → "Customer ID", "orderNbr" → "Order Nbr")
+- [x] Use OpenAPI schema description as field description if present
+- [x] For fields without descriptions, add generic helpful text (e.g., "CustomerID" → "The unique identifier for the customer")
+- [x] Mark required fields with `required: true` based on OpenAPI schema
+- [x] Typecheck passes
 
 ### US-011: Handle Acumatica value wrapper types
 **Description:** As a developer, I need to handle Acumatica's value wrapper types (StringValue, DecimalValue, etc.) so API requests match expected format.

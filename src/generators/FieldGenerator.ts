@@ -6,6 +6,21 @@ import { ParsedField, ParsedSchema, resolveRef } from './SchemaParser';
 const EXCLUDED_NESTED_FIELDS = new Set(['id', 'rowNumber', 'note', 'custom', 'error', 'files', '_links']);
 
 /**
+ * Generate a generic helpful description for a field that has no OpenAPI description.
+ * Examples:
+ *   "CustomerID" → "The unique identifier for the customer"
+ *   "OrderNbr"   → "The order nbr"
+ *   "Status"     → "The status"
+ */
+function generateGenericDescription(name: string, displayName: string): string {
+	if (/ID$/i.test(name)) {
+		const entity = displayName.replace(/ ID$/i, '').toLowerCase();
+		return `The unique identifier for the ${entity}`;
+	}
+	return `The ${displayName.toLowerCase()}`;
+}
+
+/**
  * Convert a PascalCase or camelCase property name to a human-readable display name.
  * Examples:
  *   "CustomerID"        → "Customer ID"
@@ -71,13 +86,14 @@ function buildSimpleFieldBase(
 		else if (type === 'number') defaultValue = 0;
 		else if (type === 'dateTime') defaultValue = '';
 
+		const resolvedDescription = description ?? generateGenericDescription(field.name, displayName);
 		const prop: INodeProperties = {
 			displayName,
 			name: field.name,
 			type,
 			default: defaultValue,
+			description: resolvedDescription,
 		};
-		if (description) prop.description = description;
 		if (field.required) prop.required = true;
 		return prop;
 	}
@@ -86,6 +102,7 @@ function buildSimpleFieldBase(
 
 	// Handle enum fields as options dropdown
 	if (s.enum && s.enum.length > 0) {
+		const resolvedDescription = description ?? s.description ?? generateGenericDescription(field.name, displayName);
 		const prop: INodeProperties = {
 			displayName,
 			name: field.name,
@@ -95,8 +112,8 @@ function buildSimpleFieldBase(
 				name: String(value),
 				value,
 			})),
+			description: resolvedDescription,
 		};
-		if (description ?? s.description) prop.description = description ?? s.description;
 		if (field.required) prop.required = true;
 		return prop;
 	}
@@ -129,13 +146,14 @@ function buildSimpleFieldBase(
 			defaultValue = s.default ?? '';
 	}
 
+	const resolvedDescription = description ?? s.description ?? generateGenericDescription(field.name, displayName);
 	const prop: INodeProperties = {
 		displayName,
 		name: field.name,
 		type,
 		default: defaultValue,
+		description: resolvedDescription,
 	};
-	if (description ?? s.description) prop.description = description ?? s.description;
 	if (field.required) prop.required = true;
 	return prop;
 }
