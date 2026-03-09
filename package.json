@@ -1,16 +1,16 @@
 {
-  "name": "n8n-nodes-acumatica",
-  "version": "0.1.4",
-  "description": "n8n community nodes for Acumatica ERP API",
+  "name": "n8n-nodes-acumatica-forms",
+  "version": "2.0.0",
+  "description": "n8n community nodes for Acumatica ERP API with form-based inputs (enhanced fork)",
   "license": "MIT",
-  "homepage": "https://github.com/lekker-solutions/n8n-nodes-acumatica",
+  "homepage": "https://github.com/Dgies1/n8n-nodes-acumatica",
   "author": {
-    "name": "Kyle Vanderstoep",
-    "email": "kyle@contou.com"
+    "name": "Donny Gies",
+    "email": "Donny.gies@asminternational.org"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/lekker-solutions/n8n-nodes-acumatica.git"
+    "url": "https://github.com/Dgies1/n8n-nodes-acumatica.git"
   },
   "keywords": [
     "n8n-community-node-package",
@@ -20,8 +20,10 @@
   ],
   "main": "index.js",
   "scripts": {
+    "prebuild": "npx tsx scripts/generate-fields.ts",
     "build": "tsc && gulp build:icons",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "npx tsx --test tests/**/*.test.ts"
   },
   "files": [
     "dist"

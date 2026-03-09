@@ -1,0 +1,352 @@
+#!/usr/bin/env tsx
+/**
+ * Build-time script: generates INodeProperties from swagger.json for each endpoint version.
+ * Outputs to src/nodes/ACM_Default_XX/generated-properties.ts
+ *
+ * Usage: tsx scripts/generate-fields.ts
+ * Configured as prebuild in package.json.
+ */
+
+import * as fs from 'fs';
+import * as path from 'path';
+import { INodeProperties } from 'n8n-workflow';
+import { OpenAPIV3 } from 'openapi-types';
+import { parseResourceSchema } from '../src/generators/SchemaParser';
+import { generateFieldProperties } from '../src/generators/FieldGenerator';
+import { generateFilterProperties } from '../src/generators/FilterGenerator';
+
+// ─── Configuration ────────────────────────────────────────────────────────────
+
+interface VersionConfig {
+	version: string;
+	dir: string;
+}
+
+const VERSIONS: VersionConfig[] = [
+	{ version: '23.200.001', dir: 'ACM_Default_23_200_001' },
+	{ version: '24.200.001', dir: 'ACM_Default_24_200_001' },
+	{ version: '25.200.001', dir: 'ACM_Default_25_200_001' },
+];
+
+const SRC_NODES_DIR = path.join(__dirname, '..', 'src', 'nodes');
+
+// ─── Operation detection ──────────────────────────────────────────────────────
+
+/**
+ * Determine which operations are available for a resource by scanning its paths.
+ * Returns operation value strings like 'getList', 'get', 'upsert', 'create', 'delete'.
+ */
+function getResourceOperations(resource: string, paths: OpenAPIV3.PathsObject): string[] {
+	const ops = new Set<string>();
+
+	for (const [pathKey, pathItem] of Object.entries(paths)) {
+		if (!pathItem) continue;
+
+		// Only look at paths that belong to this resource (skip other resources)
+		// e.g. /SalesOrder, /SalesOrder/{id}, /SalesOrder/{ids}
+		const isRootPath = pathKey === `/${resource}`;
+		const isIdPath = pathKey === `/${resource}/{id}` || pathKey === `/${resource}/{ids}`;
+
+		if (!isRootPath && !isIdPath) continue;
+
+		const item = pathItem as OpenAPIV3.PathItemObject;
+
+		const methodMap: Record<string, OpenAPIV3.OperationObject | undefined> = {
+			get: item.get,
+			put: item.put,
+			post: item.post,
+			delete: item.delete,
+			patch: item.patch,
+		};
+
+		for (const [method, operation] of Object.entries(methodMap)) {
+			if (!operation) continue;
+
+			let opValue: string;
+			switch (method) {
+				case 'get':
+					opValue = operation.operationId?.includes('GetList') ? 'getList' : 'get';
+					break;
+				case 'put':
+					opValue = 'upsert';
+					break;
+				case 'delete':
+					opValue = 'delete';
+					break;
+				case 'post':
+					opValue = operation.operationId?.includes('action') ? 'action' : 'create';
+					break;
+				default:
+					continue;
+			}
+
+			ops.add(opValue);
+		}
+	}
+
+	return Array.from(ops);
+}
+
+// ─── Dropdown generation ──────────────────────────────────────────────────────
+
+const OPERATION_LABELS: Record<string, string> = {
+	getList: 'Get List',
+	get: 'Get',
+	upsert: 'Insert/Update',
+	create: 'Create',
+	delete: 'Delete',
+	action: 'Execute Action',
+};
+
+/**
+ * Generate a human-readable display name for a resource tag.
+ * e.g. "SalesOrder" → "Sales Order"
+ */
+function resourceDisplayName(tagName: string): string {
+	return tagName.replace(/([A-Z])/g, ' $1').trim();
+}
+
+/**
+ * Generate the resource options dropdown and per-resource operation dropdowns.
+ * These are prepended to the generated properties so the node has full dropdown support.
+ */
+function generateDropdownProperties(
+	tags: OpenAPIV3.TagObject[],
+	paths: OpenAPIV3.PathsObject,
+): object[] {
+	const resourceOptions: object[] = [];
+	const operationDropdowns: object[] = [];
+
+	for (const tag of tags) {
+		const resource = tag.name;
+		const operations = getResourceOperations(resource, paths);
+		if (operations.length === 0) continue;
+
+		resourceOptions.push({
+			name: resourceDisplayName(resource),
+			value: resource,
+			description: tag.description ?? '',
+		});
+
+		const opOptions = operations.map((op) => ({
+			name: OPERATION_LABELS[op] ?? op,
+			value: op,
+			action: OPERATION_LABELS[op] ?? op,
+		}));
+
+		operationDropdowns.push({
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: { resource: [resource] } },
+			default: operations[0],
+			options: opOptions,
+		});
+	}
+
+	const resourceDropdown = {
+		displayName: 'Resource',
+		name: 'resource',
+		type: 'options',
+		noDataExpression: true,
+		default: resourceOptions.length > 0 ? (resourceOptions[0] as any).value : '',
+		options: resourceOptions,
+	};
+
+	return [resourceDropdown, ...operationDropdowns];
+}
+
+// ─── Code generation ──────────────────────────────────────────────────────────
+
+/**
+ * Serialize an array of INodeProperties to a TypeScript source file.
+ * Uses JSON.stringify for safe serialization of all property values.
+ */
+function serializeToTypeScript(properties: object[]): string {
+	const json = JSON.stringify(properties, null, '\t');
+	return [
+		'// This file is auto-generated by scripts/generate-fields.ts',
+		'// Do not edit manually — run `npm run build` to regenerate.',
+		'',
+		"import { INodeProperties } from 'n8n-workflow';",
+		'',
+		`export const generatedProperties: INodeProperties[] = ${json};`,
+		'',
+	].join('\n');
+}
+
+// ─── Field grouping ───────────────────────────────────────────────────────────
+
+/**
+ * Group field properties into top-level (required + complex) and an optional
+ * "Additional Fields" collection for non-required simple fields.
+ *
+ * - Required fields stay at top level for immediate visibility.
+ * - fixedCollection fields (objects/arrays) stay at top level (they have their own UI).
+ * - Optional simple fields are wrapped in a `type: 'collection'` called "Additional Fields".
+ *
+ * This reduces visual clutter and improves UI responsiveness when many optional
+ * fields exist (common for large resources like SalesOrder with 50+ fields).
+ */
+function groupFieldsIntoSections(
+	fieldProps: INodeProperties[],
+	resource: string,
+	operations: string[],
+): INodeProperties[] {
+	const topLevel: INodeProperties[] = [];
+	const optionalSimpleFields: INodeProperties[] = [];
+
+	for (const prop of fieldProps) {
+		// Keep complex fields (fixedCollection) and required fields at the top level
+		if (prop.type === 'fixedCollection' || prop.required === true) {
+			topLevel.push(prop);
+		} else {
+			// Strip displayOptions from optional fields — the parent collection handles visibility
+			const { displayOptions: _displayOptions, ...fieldBase } = prop;
+			optionalSimpleFields.push(fieldBase as INodeProperties);
+		}
+	}
+
+	// Only create the collection if there are optional fields to put in it
+	if (optionalSimpleFields.length > 0) {
+		const additionalFieldsCollection: INodeProperties = {
+			displayName: 'Additional Fields',
+			name: 'additionalFields',
+			type: 'collection',
+			placeholder: 'Add Field',
+			default: {},
+			displayOptions: {
+				show: {
+					resource: [resource],
+					operation: operations,
+				},
+			},
+			options: optionalSimpleFields,
+		};
+		topLevel.push(additionalFieldsCollection);
+	}
+
+	return topLevel;
+}
+
+// ─── Main ─────────────────────────────────────────────────────────────────────
+
+function processVersion(config: VersionConfig): void {
+	const swaggerPath = path.join(SRC_NODES_DIR, config.dir, 'swagger.json');
+
+	if (!fs.existsSync(swaggerPath)) {
+		throw new Error(`swagger.json not found: ${swaggerPath}`);
+	}
+
+	console.log(`[${config.version}] Loading swagger.json...`);
+	let openApiDoc: OpenAPIV3.Document;
+	try {
+		const raw = fs.readFileSync(swaggerPath, 'utf-8');
+		openApiDoc = JSON.parse(raw) as OpenAPIV3.Document;
+	} catch (err) {
+		throw new Error(`Failed to parse swagger.json for ${config.version}: ${(err as Error).message}`);
+	}
+
+	if (!openApiDoc.tags || openApiDoc.tags.length === 0) {
+		throw new Error(`No tags found in swagger.json for ${config.version}`);
+	}
+
+	// Generate resource + operation dropdowns first
+	const dropdownProperties = generateDropdownProperties(openApiDoc.tags, openApiDoc.paths ?? {});
+
+	const allProperties: object[] = [...dropdownProperties];
+	let successCount = 0;
+	let skipCount = 0;
+
+	for (const tag of openApiDoc.tags) {
+		const resource = tag.name;
+
+		// Detect operations for this resource
+		const operations = getResourceOperations(resource, openApiDoc.paths ?? {});
+		if (operations.length === 0) {
+			skipCount++;
+			continue;
+		}
+
+		// Try to parse the schema
+		let parsedSchema;
+		try {
+			parsedSchema = parseResourceSchema(resource, openApiDoc);
+		} catch {
+			// Schema not found or invalid — skip this resource (not all tags have schemas)
+			skipCount++;
+			continue;
+		}
+
+		// Generate field properties for write operations
+		const writeOps = operations.filter((op) => ['upsert', 'create'].includes(op));
+		if (writeOps.length > 0) {
+			try {
+				const fieldProps = generateFieldProperties(parsedSchema, resource, writeOps);
+				// Group optional fields into an "Additional Fields" collection for cleaner UI
+				const groupedProps = groupFieldsIntoSections(fieldProps, resource, writeOps);
+				allProperties.push(...groupedProps);
+			} catch (err) {
+				throw new Error(
+					`Failed to generate field properties for ${resource} (${config.version}): ${(err as Error).message}`,
+				);
+			}
+		}
+
+		// Generate filter properties for getList operations
+		if (operations.includes('getList')) {
+			try {
+				const filterProps = generateFilterProperties(parsedSchema, resource);
+				allProperties.push(...filterProps);
+			} catch (err) {
+				throw new Error(
+					`Failed to generate filter properties for ${resource} (${config.version}): ${(err as Error).message}`,
+				);
+			}
+		}
+
+		successCount++;
+	}
+
+	console.log(
+		`[${config.version}] Processed ${successCount} resources, skipped ${skipCount}, generated ${allProperties.length} properties.`,
+	);
+
+	// Write output file
+	const outputPath = path.join(SRC_NODES_DIR, config.dir, 'generated-properties.ts');
+	const content = serializeToTypeScript(allProperties);
+
+	try {
+		fs.writeFileSync(outputPath, content, 'utf-8');
+	} catch (err) {
+		throw new Error(
+			`Failed to write generated-properties.ts for ${config.version}: ${(err as Error).message}`,
+		);
+	}
+
+	console.log(`[${config.version}] Written to ${outputPath}`);
+}
+
+function main(): void {
+	console.log('Generating field properties from swagger.json...');
+	let hasError = false;
+
+	for (const config of VERSIONS) {
+		try {
+			processVersion(config);
+		} catch (err) {
+			console.error(`ERROR [${config.version}]: ${(err as Error).message}`);
+			hasError = true;
+		}
+	}
+
+	if (hasError) {
+		console.error('Field generation failed. See errors above.');
+		process.exit(1);
+	}
+
+	console.log('Field generation complete.');
+}
+
+main();

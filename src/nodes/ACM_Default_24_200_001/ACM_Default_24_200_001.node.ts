@@ -1,14 +1,5 @@
 import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
-import { N8NPropertiesBuilder } from '@devlikeapro/n8n-openapi-node';
-import { AcumaticaResourceParser } from '../../parsers/AcumaticaResourceParser';
-import { AcumaticaOperationParser } from '../../parsers/AcumaticaOperationParser';
-import * as doc from './swagger.json';
-
-const parser = new N8NPropertiesBuilder(doc, {
-  resource: new AcumaticaResourceParser(),
-  operation: new AcumaticaOperationParser()
-});
-const properties = parser.build();
+import { generatedProperties } from './generated-properties';
 
 export class ACM_Default_24_200_001 implements INodeType {
   description: INodeTypeDescription = {
@@ -29,7 +20,10 @@ export class ACM_Default_24_200_001 implements INodeType {
         'Content-Type': 'application/json',
       },
       baseURL: '={{$credentials.url}}',
+      qs: {
+        company: '={{$credentials.company}}',
+      },
     },
-    properties: properties,
+    properties: generatedProperties,
   };
 }
