@@ -1,10 +1,8 @@
 # n8n-nodes-acumatica-forms
 
-n8n community nodes for Acumatica ERP API integration with form-based inputs.
+n8n community nodes for Acumatica ERP API integration with dynamic form-based inputs.
 
-**v2.0.0** introduces dynamic form fields generated from the Acumatica OpenAPI schema — no more JSON payloads required.
-
-> **Upgrading from v1.x?** See [MIGRATION.md](MIGRATION.md) for step-by-step instructions.
+Features dynamic form fields generated from the Acumatica OpenAPI schema — no JSON payloads required.
 
 ## Installation
 
@@ -96,16 +94,6 @@ n8n start
 - **Custom endpoints:** Acumatica custom endpoints not in swagger.json are not supported via form fields. Use a generic HTTP node for those.
 - **No client-side field dependencies:** Fields cannot conditionally appear based on other field values (n8n limitation for community nodes).
 - **Value wrappers always applied:** All field values are wrapped in `{ value: x }` format. Do not wrap values manually.
-
-## Alternative: JSON-based Package
-
-If you prefer the original JSON-based approach, use the original package:
-
-```bash
-npm install n8n-nodes-acumatica
-```
-
-This package (`n8n-nodes-acumatica-forms`) provides form-based inputs as an alternative.
 
 ## Testing
 
