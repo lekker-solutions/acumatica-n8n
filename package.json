@@ -20,6 +20,7 @@
   ],
   "main": "index.js",
   "scripts": {
+    "prebuild": "npx tsx scripts/generate-fields.ts",
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch"
   },

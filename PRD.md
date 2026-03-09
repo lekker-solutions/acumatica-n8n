@@ -103,13 +103,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need a build script that generates all field properties from swagger.json so the node has static properties at runtime.
 
 **Acceptance Criteria:**
-- [ ] Create `scripts/generate-fields.ts`
-- [ ] Read swagger.json for each endpoint version (23.200.001, 24.200.001, 25.200.001)
-- [ ] For each resource (tag), generate full field definitions for all operations
-- [ ] Output to `src/nodes/ACM_Default_XX/generated-properties.ts` as exportable const
-- [ ] Script fails build if swagger.json is invalid or parsing errors occur
-- [ ] Add to package.json: `"prebuild": "tsx scripts/generate-fields.ts"`
-- [ ] Typecheck passes
+- [x] Create `scripts/generate-fields.ts`
+- [x] Read swagger.json for each endpoint version (23.200.001, 24.200.001, 25.200.001)
+- [x] For each resource (tag), generate full field definitions for all operations
+- [x] Output to `src/nodes/ACM_Default_XX/generated-properties.ts` as exportable const
+- [x] Script fails build if swagger.json is invalid or parsing errors occur
+- [x] Add to package.json: `"prebuild": "tsx scripts/generate-fields.ts"`
+- [x] Typecheck passes
 
 ### US-008: Integrate generated properties into node definition
 **Description:** As a developer, I need to replace the current parser-based properties with generated properties so users see form fields.

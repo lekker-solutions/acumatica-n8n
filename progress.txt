@@ -67,6 +67,36 @@
   - allOf within array item schemas follows the same merge pattern as objects
 ---
 
+## Iteration 6 - US-006: Generate resource-specific filter fields
+- Created `src/generators/FilterGenerator.ts`
+- Exports: `FilterableField`, `FilterEntry`, `detectFilterableFields`, `generateFilterProperties`, `buildODataFilter`
+- `detectFilterableFields` iterates simple fields from ParsedSchema and converts them to FilterableField descriptors with odataPath (`fieldName/value` for value wrappers)
+- `generateFilterProperties` generates one fixedCollection per filterable field (operator dropdown + value input) plus a `customFilter` text field; all shown only for `getList` operation
+- `buildODataFilter` combines FilterEntry array + custom filter string into OData `$filter` using `and`; handles contains/startswith/eq/gt/ge/lt/le with proper quoting
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - OData path for value wrappers: `CustomerID/value eq 'CUST001'` (not `CustomerID eq ...`)
+  - contains/startswith use function syntax: `contains(field, 'val')`, not infix
+  - Filter fixedCollection uses `multipleValues: false` (one operator per field)
+  - `customFilter` field is always appended last, giving advanced users full OData control
+---
+
+## Iteration 7 - US-007: Create build-time field generation script
+- Created `scripts/generate-fields.ts` with tsx shebang
+- Added `"prebuild": "npx tsx scripts/generate-fields.ts"` to package.json
+- Script processes all 119 tags per swagger version, generates 4200+ properties each
+- Outputs to `src/nodes/ACM_Default_XX/generated-properties.ts` as `INodeProperties[]` const
+- Script exits with code 1 on swagger parse errors or file write failures
+- Missing schemas or resources with no paths are gracefully skipped (warn+continue)
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - tsx is available globally (`npx tsx`); use `npx tsx` in npm scripts for portability
+  - scripts/ dir is outside tsconfig include (`src/**/*`) — tsx runs it fine, tsc won't compile it
+  - getResourceOperations detects ops by exact path match `/{resource}` and `/{resource}/{id}`
+  - All 119 resources had operations; `skipCount` was 0 because all tags had matching paths
+  - generated-properties.ts uses JSON.stringify to safely serialize nested INodeProperties data
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`
