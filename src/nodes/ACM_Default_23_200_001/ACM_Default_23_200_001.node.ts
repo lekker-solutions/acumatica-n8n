@@ -79,6 +79,31 @@ function readFilterString(
 }
 
 /**
+ * Recursively wrap primitive values for Acumatica API format.
+ * Acumatica expects all field values as { value: x } wrapper objects.
+ * Nested objects and arrays have their leaf values wrapped recursively.
+ */
+function wrapAcumaticaValues(data: any): any {
+	if (data === null || data === undefined) return data;
+
+	if (Array.isArray(data)) {
+		return data.map((item) => wrapAcumaticaValues(item));
+	}
+
+	if (typeof data === 'object') {
+		const result: Record<string, any> = {};
+		for (const [key, val] of Object.entries(data)) {
+			if (val === null || val === undefined) continue;
+			result[key] = wrapAcumaticaValues(val);
+		}
+		return result;
+	}
+
+	// Primitive value - wrap in Acumatica format
+	return { value: data };
+}
+
+/**
  * Build a request body from typed node parameters for write operations.
  * Reads all fields that match the current resource+operation in displayOptions.
  * For fixedCollections, unwraps the option key to get the nested value.
@@ -115,10 +140,10 @@ function buildBody(
 				if (innerValue === null || innerValue === undefined) continue;
 				if (Array.isArray(innerValue) && innerValue.length === 0) continue;
 
-				body[prop.name] = innerValue;
+				body[prop.name] = wrapAcumaticaValues(innerValue);
 			} else {
 				if (value === '' || value === null || value === undefined) continue;
-				body[prop.name] = value;
+				body[prop.name] = { value };
 			}
 		} catch {
 			// Parameter not defined or inaccessible for this item

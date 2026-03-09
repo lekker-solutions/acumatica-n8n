@@ -148,11 +148,11 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to handle Acumatica's value wrapper types (StringValue, DecimalValue, etc.) so API requests match expected format.
 
 **Acceptance Criteria:**
-- [ ] Detect when schema uses `$ref: "#/components/schemas/StringValue"` pattern
-- [ ] Generate simple input fields (not nested objects) for value wrappers
-- [ ] In execute function, wrap simple values in correct format: `{ value: "inputValue" }`
-- [ ] Handle all wrapper types: StringValue, BooleanValue, DecimalValue, DateTimeValue, IntValue
-- [ ] Typecheck passes
+- [x] Detect when schema uses `$ref: "#/components/schemas/StringValue"` pattern
+- [x] Generate simple input fields (not nested objects) for value wrappers
+- [x] In execute function, wrap simple values in correct format: `{ value: "inputValue" }`
+- [x] Handle all wrapper types: StringValue, BooleanValue, DecimalValue, DateTimeValue, IntValue
+- [x] Typecheck passes
 
 ### US-012: Update version to 2.0.0 and document breaking changes
 **Description:** As a maintainer, I need to version this as a major release and document migration steps so users understand the breaking changes.

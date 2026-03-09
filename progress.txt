@@ -109,6 +109,50 @@
   - Generated-properties now has ~4326 properties per version (120 dropdown props + field/filter props)
 ---
 
+## Iteration 9 - US-009: Update execute function to use typed parameters
+- Updated `ACM_Default_23_200_001.node.ts` execute function
+- Added `readFilterString()`: iterates filter fixedCollection props, reads operator+value, determines odataPath (fieldName/value for value wrappers, direct fieldName for enums), builds OData filter via `buildODataFilter`
+- Added `buildBody()`: iterates generatedProperties matching current resource+operation, skips framework/filter fields, unwraps fixedCollection option key for nested objects and arrays, collects simple values
+- Removed: `items[i].json` body fallback, `_filter`/`_top`/`_select` input item support, `$select`/`$top` try/catch blocks
+- Maintained: `id` parameter support, company query string, SalesOrder special case removed (was resource-specific hack)
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - odataPath heuristic: if filter value subfield type is 'options' → direct path; else → `fieldName/value`
+  - fixedCollection value from getNodeParameter: `{ optionKey: { fields... } }` for objects, `{ optionKey: [{ fields... }] }` for arrays; unwrap by taking `val[Object.keys(val)[0]]`
+  - Filter props matching: endsWith('Filter') && not 'customFilter' && type === 'fixedCollection'
+  - Value wrapping (US-011) NOT done here — body fields are raw values, not `{ value: x }` yet
+  - `prop.displayOptions?.show` cast as `Record<string, string[]>` to use `.includes()`
+---
+
+## Iteration 10 - US-010: Generate proper field display names and descriptions
+- Added `generateGenericDescription(name, displayName)` to `FieldGenerator.ts`
+- Pattern: "ID" suffix → "The unique identifier for the [entity]"; else → "The [display name]"
+- Updated `buildSimpleFieldBase` to always set `description`: schema description → generic fallback
+- All three field types (value wrapper, enum, primitive) now get description
+- `toDisplayName`, schema description use, and `required` were already implemented
+- Files changed: `src/generators/FieldGenerator.ts`, `PRD.md`, `progress.txt`
+- Typecheck passes
+- Learnings for future iterations:
+  - Description is now always set on simple fields (no longer optional)
+  - `generateGenericDescription` uses `/ID$/i` regex to detect ID fields
+  - The function is local (not exported) since it's only needed inside FieldGenerator
+---
+
+## Iteration 11 - US-011: Handle Acumatica value wrapper types
+- Added `wrapAcumaticaValues(data)` recursive helper to `ACM_Default_23_200_001.node.ts`
+- Updated `buildBody`: simple fields now output `{ value: x }` instead of raw `x`
+- Updated `buildBody`: fixedCollection inner values now run through `wrapAcumaticaValues` for recursive wrapping
+- Detection of value wrappers and generation of simple fields was already done (TypeMapper.ts + FieldGenerator.ts from US-001/003)
+- Files changed: `src/nodes/ACM_Default_23_200_001/ACM_Default_23_200_001.node.ts`, `PRD.md`, `progress.txt`
+- Typecheck passes
+- Learnings for future iterations:
+  - ALL Acumatica API fields (not just StringValue) use `{ value: x }` pattern - applies to numbers, booleans, dates too
+  - Recursive wrapping: primitives → `{ value: x }`, objects → recurse each key, arrays → map items through wrapper
+  - fixedCollection objects have innerValue of `{ field1: v1, field2: v2 }` after unwrapping option key
+  - fixedCollection arrays have innerValue of `[{ field1: v1, field2: v2 }]` - same recursive wrapper handles both
+  - 24/25 version nodes don't have execute functions - only 23 version needed updating
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`
