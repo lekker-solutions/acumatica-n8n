@@ -1,0 +1,23 @@
+# Progress Log
+
+## Learnings
+- `n8n-workflow` is available as a transitive dep via `n8n` devDependency; import `INodeProperties` from it
+- `openapi-types` is a transitive dep; `OpenAPIV3.SchemaObject` is the resolved schema type, `OpenAPIV3.ReferenceObject` has `{ $ref: string }`
+- Acumatica value wrappers (StringValue, BooleanValue, DecimalValue, DateTimeValue, IntValue) are objects with `{ value, error }` properties - map to simple n8n types (string, boolean, number, dateTime)
+- n8n `NodePropertyTypes` includes: 'string', 'boolean', 'number', 'dateTime', 'options', 'collection', 'fixedCollection', etc.
+- `strict: false` in tsconfig - less strict type checking required
+- INodeProperties requires: `displayName`, `name`, `type`, `default` as mandatory fields
+- Enum fields map to n8n `options` type with an array of `{ name, value }` objects
+
+---
+
+## Iteration 1 - US-001: Create OpenAPI-to-n8n type mapping utility
+- Created `src/generators/TypeMapper.ts` with full mapping logic
+- Files changed: `src/generators/TypeMapper.ts`, `PRD.md`, `progress.txt`
+- Key exports: `ACUMATICA_VALUE_WRAPPERS`, `extractRefName`, `isValueWrapperRef`, `getValueWrapperType`, `mapSchemaToN8nProperty`
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - ACUMATICA_VALUE_WRAPPERS map: StringValue→string, BooleanValue→boolean, DecimalValue→number, DateTimeValue→dateTime, IntValue→number
+  - The `mapSchemaToN8nProperty` returns empty name/displayName; callers must set these
+  - Ref resolution (US-002) needs separate logic since SchemaObject has no $ref
+---
