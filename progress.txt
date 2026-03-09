@@ -21,3 +21,31 @@
   - The `mapSchemaToN8nProperty` returns empty name/displayName; callers must set these
   - Ref resolution (US-002) needs separate logic since SchemaObject has no $ref
 ---
+
+## Iteration 2 - US-002: Create schema parser for extracting entity fields
+- Created `src/generators/SchemaParser.ts`
+- Exports `ParsedField`, `ParsedSchema` interfaces and `parseResourceSchema`, `resolveRef` functions
+- Handles allOf composition: SalesOrder's allOf[0] is Entity ref, allOf[1] has the actual properties
+- Entity base class props (id, rowNumber, note, custom, error, files, _links) are excluded via EXCLUDED_FIELDS set
+- SalesOrder has 70 user-facing fields after exclusion
+- Learnings for future iterations:
+  - SalesOrder schema: `{ allOf: [{$ref: Entity}, {type: object, properties: {...}}] }`
+  - Entity only has framework fields - all get excluded
+  - Properties are either $ref (value wrappers like StringValue, or nested objects like Address), array with $ref items, or direct types
+  - `resolveRef` is exported for use by FieldGenerator when resolving property schemas
+---
+
+## Iteration 3 - US-003: Generate field properties for simple types
+- Created `src/generators/FieldGenerator.ts`
+- Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`
+- `toDisplayName` uses two regex passes: `([A-Z]+)([A-Z][a-z])` then `([a-z\d])([A-Z])` to split at PascalCase/camelCase boundaries
+- `isSimpleField` returns true for value wrapper $refs and direct string/boolean/integer/number types; false for object, array, allOf
+- `generateSimpleField` builds full INodeProperties with displayOptions, required, description, correct defaults per type
+- `generateFieldProperties` is the main export (currently delegates to simple; US-004/005 will extend it)
+- Typecheck passes with `npx tsc --noEmit`
+- Learnings for future iterations:
+  - US-004 should add object field handling to `generateFieldProperties` using `!isSimpleField && type==='object'`
+  - US-005 should add array field handling similarly
+  - `toDisplayName("CustomerID")` → "Customer ID" (works correctly via regex pair)
+  - `generateSimpleField` returns `null` for non-simple fields - callers should filter these out
+---

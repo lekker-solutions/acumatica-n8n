@@ -44,26 +44,26 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need to parse OpenAPI component schemas to extract all fields for a resource so I can generate form inputs.
 
 **Acceptance Criteria:**
-- [ ] Create `src/generators/SchemaParser.ts`
-- [ ] Parse `components.schemas` section from swagger.json
-- [ ] Handle `allOf` composition (e.g., SalesOrder extends Entity)
-- [ ] Extract properties with types, descriptions, and required fields
-- [ ] Handle nested objects and arrays
-- [ ] Export `parseResourceSchema(resourceName: string, openApiDoc: object): ParsedSchema` function
-- [ ] Typecheck passes
+- [x] Create `src/generators/SchemaParser.ts`
+- [x] Parse `components.schemas` section from swagger.json
+- [x] Handle `allOf` composition (e.g., SalesOrder extends Entity)
+- [x] Extract properties with types, descriptions, and required fields
+- [x] Handle nested objects and arrays
+- [x] Export `parseResourceSchema(resourceName: string, openApiDoc: object): ParsedSchema` function
+- [x] Typecheck passes
 
 ### US-003: Generate field properties for simple types
 **Description:** As a developer, I need to generate n8n field definitions for simple types (string, number, boolean) so users can input basic data.
 
 **Acceptance Criteria:**
-- [ ] Create `src/generators/FieldGenerator.ts`
-- [ ] Generate string fields with displayName from property name (e.g., "CustomerID" → "Customer ID")
-- [ ] Generate number fields for DecimalValue, integer types
-- [ ] Generate boolean fields for BooleanValue types
-- [ ] Add field descriptions from OpenAPI schema descriptions
-- [ ] Set `displayOptions` to show fields only when specific resource+operation selected
-- [ ] Generate `default` values from schema if present
-- [ ] Typecheck passes
+- [x] Create `src/generators/FieldGenerator.ts`
+- [x] Generate string fields with displayName from property name (e.g., "CustomerID" → "Customer ID")
+- [x] Generate number fields for DecimalValue, integer types
+- [x] Generate boolean fields for BooleanValue types
+- [x] Add field descriptions from OpenAPI schema descriptions
+- [x] Set `displayOptions` to show fields only when specific resource+operation selected
+- [x] Generate `default` values from schema if present
+- [x] Typecheck passes
 
 ### US-004: Generate fixedCollection for nested objects
 **Description:** As a developer, I need to generate n8n `fixedCollection` properties for nested objects like SalesOrder.BillToAddress so users can edit structured data.
