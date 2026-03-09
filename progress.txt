@@ -153,6 +153,17 @@
   - 24/25 version nodes don't have execute functions - only 23 version needed updating
 ---
 
+## Iteration 12 - US-012: Update version to 2.0.0 and document breaking changes
+- Updated `package.json` version from `0.1.4` to `2.0.0`
+- Created `MIGRATION.md` with step-by-step upgrade guide, 4 common migration patterns, pinning instructions, known limitations
+- Updated `README.md` with v2.0.0 intro banner, migration notice, usage examples (upsert, getList with filters, get, delete), build-from-source instructions
+- Files changed: `package.json`, `MIGRATION.md`, `README.md`, `PRD.md`, `progress.txt`
+- Typecheck passes (no TS code changed)
+- Learnings for future iterations:
+  - No TypeScript changes needed for this task — purely documentation/versioning
+  - PRD acceptance criteria included "deprecation notice if keeping old nodes" — covered in MIGRATION.md pinning section
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`

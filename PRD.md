@@ -158,13 +158,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a maintainer, I need to version this as a major release and document migration steps so users understand the breaking changes.
 
 **Acceptance Criteria:**
-- [ ] Update `package.json` version to `2.0.0`
-- [ ] Create `MIGRATION.md` documenting changes from 1.x
-- [ ] Document that JSON input via previous nodes is no longer supported
-- [ ] Provide examples of migrating common patterns (Code node → form fields)
-- [ ] Update README.md with new usage examples showing form-based approach
-- [ ] Add deprecation notice if keeping old nodes available temporarily
-- [ ] Typecheck passes
+- [x] Update `package.json` version to `2.0.0`
+- [x] Create `MIGRATION.md` documenting changes from 1.x
+- [x] Document that JSON input via previous nodes is no longer supported
+- [x] Provide examples of migrating common patterns (Code node → form fields)
+- [x] Update README.md with new usage examples showing form-based approach
+- [x] Add deprecation notice if keeping old nodes available temporarily
+- [x] Typecheck passes
 
 ### US-013: Add field validation and constraints
 **Description:** As a user, I want field validation that prevents invalid input so I catch errors before submitting to Acumatica.
