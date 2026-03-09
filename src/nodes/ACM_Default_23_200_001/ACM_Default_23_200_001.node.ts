@@ -127,10 +127,8 @@ function buildBody(
 		if (!show.operation?.includes(operation)) continue;
 
 		try {
-			const value = executeFn.getNodeParameter(prop.name, itemIndex);
-
 			if (prop.type === 'fixedCollection') {
-				const val = value as Record<string, any>;
+				const val = executeFn.getNodeParameter(prop.name, itemIndex) as Record<string, any>;
 				if (!val || Object.keys(val).length === 0) continue;
 
 				const optionKey = Object.keys(val)[0];
@@ -141,7 +139,15 @@ function buildBody(
 				if (Array.isArray(innerValue) && innerValue.length === 0) continue;
 
 				body[prop.name] = wrapAcumaticaValues(innerValue);
+			} else if (prop.type === 'collection') {
+				// Optional fields grouped into an "Additional Fields" collection
+				const collectionVal = executeFn.getNodeParameter(prop.name, itemIndex, {}) as Record<string, any>;
+				for (const [fieldName, fieldValue] of Object.entries(collectionVal)) {
+					if (fieldValue === '' || fieldValue === null || fieldValue === undefined) continue;
+					body[fieldName] = { value: fieldValue };
+				}
 			} else {
+				const value = executeFn.getNodeParameter(prop.name, itemIndex);
 				if (value === '' || value === null || value === undefined) continue;
 				body[prop.name] = { value };
 			}

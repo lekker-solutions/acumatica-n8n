@@ -9,6 +9,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { INodeProperties } from 'n8n-workflow';
 import { OpenAPIV3 } from 'openapi-types';
 import { parseResourceSchema } from '../src/generators/SchemaParser';
 import { generateFieldProperties } from '../src/generators/FieldGenerator';
@@ -175,6 +176,60 @@ function serializeToTypeScript(properties: object[]): string {
 	].join('\n');
 }
 
+// ─── Field grouping ───────────────────────────────────────────────────────────
+
+/**
+ * Group field properties into top-level (required + complex) and an optional
+ * "Additional Fields" collection for non-required simple fields.
+ *
+ * - Required fields stay at top level for immediate visibility.
+ * - fixedCollection fields (objects/arrays) stay at top level (they have their own UI).
+ * - Optional simple fields are wrapped in a `type: 'collection'` called "Additional Fields".
+ *
+ * This reduces visual clutter and improves UI responsiveness when many optional
+ * fields exist (common for large resources like SalesOrder with 50+ fields).
+ */
+function groupFieldsIntoSections(
+	fieldProps: INodeProperties[],
+	resource: string,
+	operations: string[],
+): INodeProperties[] {
+	const topLevel: INodeProperties[] = [];
+	const optionalSimpleFields: INodeProperties[] = [];
+
+	for (const prop of fieldProps) {
+		// Keep complex fields (fixedCollection) and required fields at the top level
+		if (prop.type === 'fixedCollection' || prop.required === true) {
+			topLevel.push(prop);
+		} else {
+			// Strip displayOptions from optional fields — the parent collection handles visibility
+			const { displayOptions: _displayOptions, ...fieldBase } = prop;
+			optionalSimpleFields.push(fieldBase as INodeProperties);
+		}
+	}
+
+	// Only create the collection if there are optional fields to put in it
+	if (optionalSimpleFields.length > 0) {
+		const additionalFieldsCollection: INodeProperties = {
+			displayName: 'Additional Fields',
+			name: 'additionalFields',
+			type: 'collection',
+			placeholder: 'Add Field',
+			default: {},
+			displayOptions: {
+				show: {
+					resource: [resource],
+					operation: operations,
+				},
+			},
+			options: optionalSimpleFields,
+		};
+		topLevel.push(additionalFieldsCollection);
+	}
+
+	return topLevel;
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 function processVersion(config: VersionConfig): void {
@@ -229,7 +284,9 @@ function processVersion(config: VersionConfig): void {
 		if (writeOps.length > 0) {
 			try {
 				const fieldProps = generateFieldProperties(parsedSchema, resource, writeOps);
-				allProperties.push(...fieldProps);
+				// Group optional fields into an "Additional Fields" collection for cleaner UI
+				const groupedProps = groupFieldsIntoSections(fieldProps, resource, writeOps);
+				allProperties.push(...groupedProps);
 			} catch (err) {
 				throw new Error(
 					`Failed to generate field properties for ${resource} (${config.version}): ${(err as Error).message}`,

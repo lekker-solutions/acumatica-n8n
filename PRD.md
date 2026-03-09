@@ -182,12 +182,12 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a developer, I need efficient displayOptions so the UI doesn't lag when switching resources/operations.
 
 **Acceptance Criteria:**
-- [ ] Use `displayOptions.show` with exact matches: `{ resource: ['SalesOrder'], operation: ['upsert'] }`
-- [ ] Avoid regex or complex conditionals in displayOptions
-- [ ] Group related fields under sections using `type: 'collection'` where appropriate
-- [ ] Lazy-load field definitions (only active resource fields in memory)
-- [ ] Test UI responsiveness with largest resources (SalesOrder, Invoice)
-- [ ] Typecheck passes
+- [x] Use `displayOptions.show` with exact matches: `{ resource: ['SalesOrder'], operation: ['upsert'] }`
+- [x] Avoid regex or complex conditionals in displayOptions
+- [x] Group related fields under sections using `type: 'collection'` where appropriate
+- [x] Lazy-load field definitions (only active resource fields in memory)
+- [x] Test UI responsiveness with largest resources (SalesOrder, Invoice)
+- [x] Typecheck passes
 
 ### US-015: Test field generation with key resources
 **Description:** As a QA engineer, I need to verify field generation works correctly for critical Acumatica resources so users can accomplish common tasks.
