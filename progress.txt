@@ -164,6 +164,20 @@
   - PRD acceptance criteria included "deprecation notice if keeping old nodes" — covered in MIGRATION.md pinning section
 ---
 
+## Iteration 13 - US-013: Add field validation and constraints
+- Updated `buildSimpleFieldBase` in `FieldGenerator.ts` to populate `typeOptions`
+- String fields: adds `typeOptions.maxLength` from `s.maxLength` when present
+- Number/integer fields: adds `typeOptions.minValue` from `s.minimum`, `typeOptions.maxValue` from `s.maximum` when present
+- `required: true`, enum dropdowns (options type), dateTime for DateTimeValue were already implemented in earlier iterations
+- Files changed: `src/generators/FieldGenerator.ts`, `PRD.md`, `progress.txt`
+- Typecheck passes
+- Learnings for future iterations:
+  - OpenAPI `minimum`/`maximum` map to n8n `typeOptions.minValue`/`maxValue`
+  - OpenAPI `maxLength` maps to n8n `typeOptions.maxLength`
+  - typeOptions is built as Record<string,any> and only assigned if non-empty (avoids empty {} objects)
+  - Most Acumatica value wrapper $refs don't have min/max/maxLength in the swagger - these constraints come from direct primitive type schemas
+---
+
 ## Iteration 3 - US-003: Generate field properties for simple types
 - Created `src/generators/FieldGenerator.ts`
 - Exports: `toDisplayName`, `isSimpleField`, `generateSimpleField`, `generateSimpleFieldProperties`, `generateFieldProperties`

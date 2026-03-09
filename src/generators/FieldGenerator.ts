@@ -121,6 +121,7 @@ function buildSimpleFieldBase(
 	// Direct primitive types
 	let type: INodeProperties['type'];
 	let defaultValue: any;
+	const typeOptions: Record<string, any> = {};
 
 	switch (s.type) {
 		case 'string':
@@ -130,6 +131,7 @@ function buildSimpleFieldBase(
 			} else {
 				type = 'string';
 				defaultValue = s.default ?? '';
+				if (s.maxLength !== undefined) typeOptions.maxLength = s.maxLength;
 			}
 			break;
 		case 'boolean':
@@ -140,6 +142,8 @@ function buildSimpleFieldBase(
 		case 'number':
 			type = 'number';
 			defaultValue = s.default ?? 0;
+			if (s.minimum !== undefined) typeOptions.minValue = s.minimum;
+			if (s.maximum !== undefined) typeOptions.maxValue = s.maximum;
 			break;
 		default:
 			type = 'string';
@@ -155,6 +159,7 @@ function buildSimpleFieldBase(
 		description: resolvedDescription,
 	};
 	if (field.required) prop.required = true;
+	if (Object.keys(typeOptions).length > 0) prop.typeOptions = typeOptions;
 	return prop;
 }
 

@@ -170,13 +170,13 @@ Transform n8n-nodes-acumatica from a generic JSON-based integration to a profess
 **Description:** As a user, I want field validation that prevents invalid input so I catch errors before submitting to Acumatica.
 
 **Acceptance Criteria:**
-- [ ] Apply `required: true` to required fields per OpenAPI schema
-- [ ] Add `type: 'number'` validation for numeric fields
-- [ ] Add date pickers for DateTimeValue fields
-- [ ] Add `typeOptions.minValue` and `maxValue` for constrained numbers
-- [ ] Add `typeOptions.maxLength` for string fields with maxLength in schema
-- [ ] Generate enum dropdowns for fields with fixed value sets
-- [ ] Typecheck passes
+- [x] Apply `required: true` to required fields per OpenAPI schema
+- [x] Add `type: 'number'` validation for numeric fields
+- [x] Add date pickers for DateTimeValue fields
+- [x] Add `typeOptions.minValue` and `maxValue` for constrained numbers
+- [x] Add `typeOptions.maxLength` for string fields with maxLength in schema
+- [x] Generate enum dropdowns for fields with fixed value sets
+- [x] Typecheck passes
 
 ### US-014: Optimize displayOptions for performance
 **Description:** As a developer, I need efficient displayOptions so the UI doesn't lag when switching resources/operations.
