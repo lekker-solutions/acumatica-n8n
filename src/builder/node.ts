@@ -77,23 +77,15 @@ function properties(config: NodeConfig): INodeProperties[] {
       options: OPERATION_OPTIONS,
     },
     {
-      displayName: 'Key Values',
-      name: 'ids',
+      displayName: 'Record ID or Keys',
+      name: 'recordId',
       type: 'string',
       default: '',
       required: true,
       placeholder: 'SO/000001',
-      description: 'Slash-delimited values of the record key fields',
-      displayOptions: { show: { operation: ['getByKeys', 'deleteByKeys', 'attachFile'] } },
-    },
-    {
-      displayName: 'Session ID',
-      name: 'id',
-      type: 'string',
-      default: '',
-      required: true,
-      description: 'The internal session ID (GUID) of the record',
-      displayOptions: { show: { operation: ['getById', 'deleteById'] } },
+      description:
+        'The record session ID (GUID) or the slash-delimited values of its key fields, e.g. SO/000001',
+      displayOptions: { show: { operation: ['get', 'delete', 'attachFile'] } },
     },
     {
       displayName: 'File Name',
@@ -155,7 +147,7 @@ function properties(config: NodeConfig): INodeProperties[] {
       type: 'collection',
       placeholder: 'Add Query Parameter',
       default: {},
-      displayOptions: { show: { operation: ['getList', 'getByKeys', 'getById'] } },
+      displayOptions: { show: { operation: ['getList', 'get'] } },
       options: [
         { displayName: 'Filter ($filter)', name: '$filter', type: 'string', default: '', description: 'Conditions that determine which records are selected' },
         { displayName: 'Select ($select)', name: '$select', type: 'string', default: '', description: 'The fields of the entity to return' },
@@ -233,11 +225,8 @@ export function makeExecute(fallback?: SwaggerFallback) {
       const route = ROUTES[operation];
 
       const params: Record<string, string> = {};
-      if (operation === 'getByKeys' || operation === 'deleteByKeys' || operation === 'attachFile') {
-        params.ids = this.getNodeParameter('ids', i) as string;
-      }
-      if (operation === 'getById' || operation === 'deleteById') {
-        params.id = this.getNodeParameter('id', i) as string;
+      if (operation === 'get' || operation === 'delete' || operation === 'attachFile') {
+        params.recordId = this.getNodeParameter('recordId', i) as string;
       }
       if (operation === 'attachFile') {
         params.filename = this.getNodeParameter('filename', i) as string;
