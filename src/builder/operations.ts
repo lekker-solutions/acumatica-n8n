@@ -21,11 +21,16 @@ export const OPERATION_OPTIONS: INodePropertyOptions[] = [
   { name: 'Attach File', value: 'attachFile', action: 'Attach a file to a record', description: 'Upload a file and attach it to a record' },
 ];
 
+const enc = encodeURIComponent;
+// A record identifier is either a GUID or slash-delimited business keys; the slash is a
+// separator, so encode each key segment but preserve the slashes between them.
+const encKeys = (id: string): string => id.split('/').map(enc).join('/');
+
 export const ROUTES: Record<OperationValue, OperationRoute> = {
-  getList: { method: 'GET', buildPath: (e) => `/${e}`, query: true },
-  get: { method: 'GET', buildPath: (e, p) => `/${e}/${p.recordId}`, query: true },
-  upsert: { method: 'PUT', buildPath: (e) => `/${e}`, bodyMode: 'entity' },
-  delete: { method: 'DELETE', buildPath: (e, p) => `/${e}/${p.recordId}` },
-  invokeAction: { method: 'POST', buildPath: (e, p) => `/${e}/${p.actionName}`, bodyMode: 'action' },
-  attachFile: { method: 'PUT', buildPath: (e, p) => `/${e}/${p.recordId}/files/${p.filename}`, bodyMode: 'binary' },
+  getList: { method: 'GET', buildPath: (e) => `/${enc(e)}`, query: true },
+  get: { method: 'GET', buildPath: (e, p) => `/${enc(e)}/${encKeys(p.recordId)}`, query: true },
+  upsert: { method: 'PUT', buildPath: (e) => `/${enc(e)}`, query: true, bodyMode: 'entity' },
+  delete: { method: 'DELETE', buildPath: (e, p) => `/${enc(e)}/${encKeys(p.recordId)}` },
+  invokeAction: { method: 'POST', buildPath: (e, p) => `/${enc(e)}/${enc(p.actionName)}`, bodyMode: 'action' },
+  attachFile: { method: 'PUT', buildPath: (e, p) => `/${enc(e)}/${encKeys(p.recordId)}/files/${enc(p.filename)}`, bodyMode: 'binary' },
 };

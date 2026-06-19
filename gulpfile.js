@@ -11,6 +11,10 @@ function buildIcons() {
     gulp.src('src/nodes/acu.png')
         .pipe(gulp.dest('dist/nodes/ACM_Custom'));
 
+    // Ship the codex files so the editor shows a docs link and categories per node.
+    gulp.src('src/nodes/**/*.node.json')
+        .pipe(gulp.dest('dist/nodes'));
+
     // Ship the bundled swagger as a fallback for building the cache on the fly.
     gulp.src('src/nodes/ACM_Default_24_200_001/swagger.json')
         .pipe(gulp.dest('dist/nodes/ACM_Default_24_200_001'));

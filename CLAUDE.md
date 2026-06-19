@@ -63,8 +63,11 @@ src/
     ACM_Default_24_200_001/  Default/24.200.001 — precomputed cache.json (built from swagger.json)
     ACM_Default_25_200_001/  Default/25.200.001 — precomputed cache.json (built from swagger.json)
     ACM_Custom/              user supplies Endpoint Name + Version; dynamic fetch, no bundle
+    */*.node.json            codex file per node — editor "Docs" link + categories
 scripts/precompile.js                              build step: buildCache() -> dist .../cache.json
 ```
+
+gulp copies `acu.png`, the `*.node.json` codex files, and the swaggers into the dist node dirs.
 
 ### How the UI is built
 
@@ -87,7 +90,14 @@ scripts/precompile.js                              build step: buildCache() -> d
 Get List, Get (`/{recordId}`), Create/Update (PUT), Delete (`/{recordId}`), Invoke Action
 (`POST /{Entity}/{ActionName}`), Attach File (`PUT /{Entity}/{recordId}/files/{filename}`, binary
 from an input binary field). Get and Delete take one **Record ID or Keys** field that serves both
-the `/{id}` (GUID) and `/{ids}` (slash-delimited keys) path forms.
+the `/{id}` (GUID) and `/{ids}` (slash-delimited keys) path forms; path segments are
+URL-encoded per key (the slash separators are preserved).
+
+`execute()` runs per input item inside a try/catch that honors `continueOnFail()` and otherwise
+throws `NodeApiError`. Get List supports **Return All** (pages `$top`/`$skip` until a short
+batch — Acumatica exposes no total count) or a **Limit** (`$top`). Invoke Action treats an HTTP
+202 as async and polls the `Location` URL until it stops returning 202. `$filter`/`$select`/
+`$expand`/`$custom` query params are available on Get List, Get, and Create/Update.
 
 ### Endpoint customization
 

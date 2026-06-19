@@ -1,4 +1,5 @@
 import {
+  NodeApiError,
   NodeConnectionTypes,
   type IDataObject,
   type IExecuteFunctions,
@@ -7,6 +8,7 @@ import {
   type INodeExecutionData,
   type INodeProperties,
   type INodeTypeDescription,
+  type JsonObject,
   type ResourceMapperFields,
 } from 'n8n-workflow';
 
@@ -122,6 +124,7 @@ function properties(config: NodeConfig): INodeProperties[] {
       placeholder: 'SO/000001',
       description:
         'The record session ID (GUID) or the slash-delimited values of its key fields, e.g. SO/000001',
+      hint: 'For multiple keys, separate them with "/" in the order shown on the Acumatica form. If a key value itself contains a slash, use the record GUID instead.',
       displayOptions: { show: { operation: ['get', 'delete', 'attachFile'] } },
     },
     {
@@ -179,19 +182,34 @@ function properties(config: NodeConfig): INodeProperties[] {
       displayOptions: { show: { operation: ['upsert', 'invokeAction'] } },
     },
     {
+      displayName: 'Return All',
+      name: 'returnAll',
+      type: 'boolean',
+      default: false,
+      description: 'Whether to return all records by paging through the results',
+      displayOptions: { show: { operation: ['getList'] } },
+    },
+    {
+      displayName: 'Limit',
+      name: 'limit',
+      type: 'number',
+      default: 100,
+      typeOptions: { minValue: 1 },
+      description: 'Max number of results to return',
+      displayOptions: { show: { operation: ['getList'], returnAll: [false] } },
+    },
+    {
       displayName: 'Query Parameters',
       name: 'queryParameters',
       type: 'collection',
       placeholder: 'Add Query Parameter',
       default: {},
-      displayOptions: { show: { operation: ['getList', 'get'] } },
+      displayOptions: { show: { operation: ['getList', 'get', 'upsert'] } },
       options: [
         { displayName: 'Filter ($filter)', name: '$filter', type: 'string', default: '', description: 'Conditions that determine which records are selected' },
         { displayName: 'Select ($select)', name: '$select', type: 'string', default: '', description: 'The fields of the entity to return' },
-        { displayName: 'Expand ($expand)', name: '$expand', type: 'string', default: '', description: 'Linked and detail entities to expand' },
+        { displayName: 'Expand ($expand)', name: '$expand', type: 'string', default: '', description: 'Linked and detail entities to expand (required to return nested entities)' },
         { displayName: 'Custom ($custom)', name: '$custom', type: 'string', default: '', description: 'Fields not defined in the contract to return' },
-        { displayName: 'Top ($top)', name: '$top', type: 'number', default: 0, description: 'The number of records to return' },
-        { displayName: 'Skip ($skip)', name: '$skip', type: 'number', default: 0, description: 'The number of records to skip' },
       ],
     },
   ];
@@ -236,6 +254,12 @@ export function makeMethods(source: SchemaSource) {
   };
 }
 
+interface FullResponse {
+  statusCode: number;
+  headers: Record<string, string>;
+  body: unknown;
+}
+
 export function makeExecute(source: SchemaSource) {
   return async function execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
     const items = this.getInputData();
@@ -247,58 +271,102 @@ export function makeExecute(source: SchemaSource) {
     const base = entityApiBase(String(credentials.url), endpointName, version);
     const provider = await getProvider(this, source);
 
+    const request = (options: IHttpRequestOptions) =>
+      this.helpers.httpRequestWithAuthentication.call(this, CRED, options);
+    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
     for (let i = 0; i < items.length; i++) {
-      const resource = this.getNodeParameter('resource', i) as string;
-      const operation = this.getNodeParameter('operation', i) as OperationValue;
-      const route = ROUTES[operation];
+      try {
+        const resource = this.getNodeParameter('resource', i) as string;
+        const operation = this.getNodeParameter('operation', i) as OperationValue;
+        const route = ROUTES[operation];
 
-      const params: Record<string, string> = {};
-      if (operation === 'get' || operation === 'delete' || operation === 'attachFile') {
-        params.recordId = this.getNodeParameter('recordId', i) as string;
-      }
-      if (operation === 'attachFile') {
-        params.filename = this.getNodeParameter('filename', i) as string;
-      }
-      if (operation === 'invokeAction') {
-        params.actionName = this.getNodeParameter('actionName', i) as string;
-      }
-
-      const requestOptions: IHttpRequestOptions = {
-        method: route.method,
-        url: base + route.buildPath(resource, params),
-        json: true,
-      };
-
-      if (route.query) {
-        const raw = this.getNodeParameter('queryParameters', i, {}) as IDataObject;
-        const qs: IDataObject = {};
-        for (const [key, value] of Object.entries(raw)) {
-          if (value !== undefined && value !== '' && value !== 0) qs[key] = value;
+        const params: Record<string, string> = {};
+        if (operation === 'get' || operation === 'delete' || operation === 'attachFile') {
+          params.recordId = this.getNodeParameter('recordId', i) as string;
         }
+        if (operation === 'attachFile') {
+          params.filename = this.getNodeParameter('filename', i) as string;
+        }
+        if (operation === 'invokeAction') {
+          params.actionName = this.getNodeParameter('actionName', i) as string;
+        }
+
+        const requestOptions: IHttpRequestOptions = {
+          method: route.method,
+          url: base + route.buildPath(resource, params),
+          json: true,
+        };
+
+        const qs: IDataObject = {};
+        if (route.query) {
+          const raw = this.getNodeParameter('queryParameters', i, {}) as IDataObject;
+          for (const [key, value] of Object.entries(raw)) {
+            if (value !== undefined && value !== '') qs[key] = value;
+          }
+        }
+
+        if (route.bodyMode === 'entity') {
+          const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
+          requestOptions.body = assembleEntityBody(provider.fields(resource), mapped);
+        } else if (route.bodyMode === 'action') {
+          const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
+          let parameters = this.getNodeParameter('parameters', i, {}) as IDataObject | string;
+          if (typeof parameters === 'string') parameters = parameters.trim() ? JSON.parse(parameters) : {};
+          requestOptions.body = assembleActionBody(provider.fields(resource), mapped, parameters as IDataObject);
+        } else if (route.bodyMode === 'binary') {
+          const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
+          requestOptions.body = await this.helpers.getBinaryDataBuffer(i, binaryPropertyName);
+          requestOptions.json = false;
+          requestOptions.headers = { 'Content-Type': 'application/octet-stream' };
+        }
+
+        // Get List: Acumatica returns all records when $top is absent (which can hit the
+        // SQL Resource Governor limit) and exposes no total count — so page until a short
+        // batch when returning all, otherwise cap at the limit.
+        if (operation === 'getList') {
+          if (this.getNodeParameter('returnAll', i, false) as boolean) {
+            const pageSize = 200;
+            for (let skip = 0; ; skip += pageSize) {
+              const page = (await request({ ...requestOptions, qs: { ...qs, $top: pageSize, $skip: skip } })) as IDataObject[];
+              const batch = Array.isArray(page) ? page : [];
+              for (const entry of batch) out.push({ json: entry, pairedItem: { item: i } });
+              if (batch.length < pageSize) break;
+            }
+            continue;
+          }
+          qs.$top = this.getNodeParameter('limit', i, 100) as number;
+        }
+
+        // Invoke Action: a 202 means the action runs asynchronously; poll the Location URL
+        // until it stops returning 202 (204 signals completion).
+        if (operation === 'invokeAction') {
+          let response = (await request({ ...requestOptions, returnFullResponse: true })) as FullResponse;
+          for (let polls = 0; response.statusCode === 202 && response.headers.location && polls < 60; polls++) {
+            await wait(1000);
+            response = (await request({ method: 'GET', url: response.headers.location, json: true, returnFullResponse: true })) as FullResponse;
+          }
+          const body = response.body as IDataObject;
+          out.push({
+            json: body && Object.keys(body).length ? body : { success: true, statusCode: response.statusCode },
+            pairedItem: { item: i },
+          });
+          continue;
+        }
+
         if (Object.keys(qs).length) requestOptions.qs = qs;
-      }
-
-      if (route.bodyMode === 'entity') {
-        const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
-        requestOptions.body = assembleEntityBody(provider.fields(resource), mapped);
-      } else if (route.bodyMode === 'action') {
-        const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
-        let parameters = this.getNodeParameter('parameters', i, {}) as IDataObject | string;
-        if (typeof parameters === 'string') parameters = parameters.trim() ? JSON.parse(parameters) : {};
-        requestOptions.body = assembleActionBody(provider.fields(resource), mapped, parameters as IDataObject);
-      } else if (route.bodyMode === 'binary') {
-        const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
-        requestOptions.body = await this.helpers.getBinaryDataBuffer(i, binaryPropertyName);
-        requestOptions.json = false;
-        requestOptions.headers = { 'Content-Type': 'application/octet-stream' };
-      }
-
-      const response = await this.helpers.httpRequestWithAuthentication.call(this, CRED, requestOptions);
-
-      if (Array.isArray(response)) {
-        for (const entry of response) out.push({ json: entry as IDataObject, pairedItem: { item: i } });
-      } else {
-        out.push({ json: (response as IDataObject) || { success: true }, pairedItem: { item: i } });
+        const response = await request(requestOptions);
+        if (Array.isArray(response)) {
+          for (const entry of response) out.push({ json: entry as IDataObject, pairedItem: { item: i } });
+        } else {
+          out.push({ json: (response as IDataObject) || { success: true }, pairedItem: { item: i } });
+        }
+      } catch (error) {
+        if (this.continueOnFail()) {
+          out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
+          continue;
+        }
+        throw new NodeApiError(this.getNode(), error as JsonObject);
       }
     }
 
