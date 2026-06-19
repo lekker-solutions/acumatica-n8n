@@ -80,8 +80,8 @@ export function describeEntity(doc: SwaggerDoc, entity: string): EntityField[] {
 
 // resourceMapper columns: scalars get their primitive type; nested objects/arrays
 // become JSON inputs (n8n cannot render nested expandable UI in a resourceMapper).
-export function expandColumns(doc: SwaggerDoc, entity: string): ResourceMapperField[] {
-  return describeEntity(doc, entity).map((field) => ({
+export function fieldsToColumns(fields: EntityField[]): ResourceMapperField[] {
+  return fields.map((field) => ({
     id: field.name,
     displayName: startCase(field.name),
     required: false,
@@ -90,4 +90,8 @@ export function expandColumns(doc: SwaggerDoc, entity: string): ResourceMapperFi
     display: true,
     type: field.n8nType,
   }));
+}
+
+export function expandColumns(doc: SwaggerDoc, entity: string): ResourceMapperField[] {
+  return fieldsToColumns(describeEntity(doc, entity));
 }

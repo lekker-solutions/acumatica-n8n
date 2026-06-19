@@ -10,14 +10,51 @@ import {
   type ResourceMapperFields,
 } from 'n8n-workflow';
 
+import type { INodePropertyOptions, ResourceMapperField } from 'n8n-workflow';
 import { extractResources } from './resources';
 import { extractActions } from './actions';
-import { expandColumns } from './schema';
+import { describeEntity, fieldsToColumns, type EntityField } from './schema';
 import { OPERATION_OPTIONS, ROUTES, type OperationValue } from './operations';
 import { assembleActionBody, assembleEntityBody } from './body';
-import { entityApiBase, fetchSwagger, type SwaggerFallback } from './swagger';
+import { entityApiBase, fetchSwagger } from './swagger';
+import type { SchemaCache } from './cache';
 
 const CRED = 'acumaticaOAuth2Api';
+
+// Where a node gets its schema: a build-time cache (Default nodes, instant/offline)
+// or a live fetch of the endpoint's swagger (custom endpoint node).
+export type SchemaSource = { cache: () => SchemaCache } | { fetch: true };
+
+interface Provider {
+  resources(): INodePropertyOptions[];
+  actions(entity: string): INodePropertyOptions[];
+  columns(entity: string): ResourceMapperField[];
+  fields(entity: string): EntityField[];
+}
+
+async function getProvider(
+  ctx: ILoadOptionsFunctions | IExecuteFunctions,
+  source: SchemaSource,
+): Promise<Provider> {
+  if ('cache' in source) {
+    const cache = source.cache();
+    return {
+      resources: () => cache.resources,
+      actions: (entity) => cache.actions[entity] ?? [],
+      columns: (entity) => fieldsToColumns(cache.fields[entity] ?? []),
+      fields: (entity) => cache.fields[entity] ?? [],
+    };
+  }
+  const endpointName = ctx.getNodeParameter('endpointName', 0) as string;
+  const version = ctx.getNodeParameter('version', 0) as string;
+  const doc = await fetchSwagger(ctx, endpointName, version);
+  return {
+    resources: () => extractResources(doc),
+    actions: (entity) => extractActions(doc, entity),
+    columns: (entity) => fieldsToColumns(describeEntity(doc, entity)),
+    fields: (entity) => describeEntity(doc, entity),
+  };
+}
 
 export interface NodeConfig {
   displayName: string;
@@ -177,38 +214,29 @@ export function makeDescription(config: NodeConfig): INodeTypeDescription {
   };
 }
 
-export function makeMethods(fallback?: SwaggerFallback) {
+export function makeMethods(source: SchemaSource) {
   return {
     loadOptions: {
       async getResources(this: ILoadOptionsFunctions) {
-        const endpointName = this.getNodeParameter('endpointName') as string;
-        const version = this.getNodeParameter('version') as string;
-        const doc = await fetchSwagger(this, endpointName, version, fallback);
-        return extractResources(doc);
+        return (await getProvider(this, source)).resources();
       },
       async getActions(this: ILoadOptionsFunctions) {
         const resource = this.getNodeParameter('resource') as string;
         if (!resource) return [];
-        const endpointName = this.getNodeParameter('endpointName') as string;
-        const version = this.getNodeParameter('version') as string;
-        const doc = await fetchSwagger(this, endpointName, version, fallback);
-        return extractActions(doc, resource);
+        return (await getProvider(this, source)).actions(resource);
       },
     },
     resourceMapping: {
       async getMappingColumns(this: ILoadOptionsFunctions): Promise<ResourceMapperFields> {
         const resource = this.getNodeParameter('resource') as string;
-        const endpointName = this.getNodeParameter('endpointName') as string;
-        const version = this.getNodeParameter('version') as string;
         if (!resource) return { fields: [] };
-        const doc = await fetchSwagger(this, endpointName, version, fallback);
-        return { fields: expandColumns(doc, resource) };
+        return { fields: (await getProvider(this, source)).columns(resource) };
       },
     },
   };
 }
 
-export function makeExecute(fallback?: SwaggerFallback) {
+export function makeExecute(source: SchemaSource) {
   return async function execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
     const items = this.getInputData();
     const out: INodeExecutionData[] = [];
@@ -217,7 +245,7 @@ export function makeExecute(fallback?: SwaggerFallback) {
     const version = this.getNodeParameter('version', 0) as string;
     const credentials = await this.getCredentials(CRED);
     const base = entityApiBase(String(credentials.url), endpointName, version);
-    const doc = await fetchSwagger(this, endpointName, version, fallback);
+    const provider = await getProvider(this, source);
 
     for (let i = 0; i < items.length; i++) {
       const resource = this.getNodeParameter('resource', i) as string;
@@ -252,12 +280,12 @@ export function makeExecute(fallback?: SwaggerFallback) {
 
       if (route.bodyMode === 'entity') {
         const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
-        requestOptions.body = assembleEntityBody(doc, resource, mapped);
+        requestOptions.body = assembleEntityBody(provider.fields(resource), mapped);
       } else if (route.bodyMode === 'action') {
         const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
         let parameters = this.getNodeParameter('parameters', i, {}) as IDataObject | string;
         if (typeof parameters === 'string') parameters = parameters.trim() ? JSON.parse(parameters) : {};
-        requestOptions.body = assembleActionBody(doc, resource, mapped, parameters as IDataObject);
+        requestOptions.body = assembleActionBody(provider.fields(resource), mapped, parameters as IDataObject);
       } else if (route.bodyMode === 'binary') {
         const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
         requestOptions.body = await this.helpers.getBinaryDataBuffer(i, binaryPropertyName);

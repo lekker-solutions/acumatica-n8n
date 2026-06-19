@@ -8,8 +8,15 @@ function buildIcons() {
     gulp.src('src/nodes/acu.png')
         .pipe(gulp.dest('dist/nodes/ACM_Default_25_200_001'));
 
-    return gulp.src('src/nodes/acu.png')
+    gulp.src('src/nodes/acu.png')
         .pipe(gulp.dest('dist/nodes/ACM_Custom'));
+
+    // Ship the bundled swagger as a fallback for building the cache on the fly.
+    gulp.src('src/nodes/ACM_Default_24_200_001/swagger.json')
+        .pipe(gulp.dest('dist/nodes/ACM_Default_24_200_001'));
+
+    return gulp.src('src/nodes/ACM_Default_25_200_001/swagger.json')
+        .pipe(gulp.dest('dist/nodes/ACM_Default_25_200_001'));
 }
 
 exports['build:icons'] = buildIcons;

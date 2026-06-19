@@ -1,13 +1,11 @@
-import type { SwaggerDoc } from './types';
-import { describeEntity } from './schema';
+import type { EntityField } from './schema';
 
 type Mapped = Record<string, unknown>;
 
 // Build the Acumatica entity object from mapped resourceMapper values:
 // wrap business scalars as { value: x }, pass nested object/array JSON through,
 // and leave plain scalars (e.g. id) untouched.
-function buildEntity(doc: SwaggerDoc, entity: string, mapped: Mapped): Record<string, unknown> {
-  const fields = describeEntity(doc, entity);
+function buildEntity(fields: EntityField[], mapped: Mapped): Record<string, unknown> {
   const byName = new Map(fields.map((f) => [f.name, f]));
   const result: Record<string, unknown> = {};
 
@@ -29,15 +27,14 @@ function buildEntity(doc: SwaggerDoc, entity: string, mapped: Mapped): Record<st
   return result;
 }
 
-export function assembleEntityBody(doc: SwaggerDoc, entity: string, mapped: Mapped): Record<string, unknown> {
-  return buildEntity(doc, entity, mapped);
+export function assembleEntityBody(fields: EntityField[], mapped: Mapped): Record<string, unknown> {
+  return buildEntity(fields, mapped);
 }
 
 export function assembleActionBody(
-  doc: SwaggerDoc,
-  entity: string,
+  fields: EntityField[],
   mapped: Mapped,
   parameters: Mapped,
 ): Record<string, unknown> {
-  return { entity: buildEntity(doc, entity, mapped), parameters: parameters ?? {} };
+  return { entity: buildEntity(fields, mapped), parameters: parameters ?? {} };
 }

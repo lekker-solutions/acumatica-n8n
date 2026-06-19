@@ -20,7 +20,7 @@
   ],
   "main": "index.js",
   "scripts": {
-    "build": "tsc && gulp build:icons",
+    "build": "tsc && node scripts/precompile.js && gulp build:icons",
     "dev": "tsc --watch"
   },
   "files": [

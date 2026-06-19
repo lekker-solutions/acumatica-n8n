@@ -9,6 +9,6 @@ export class ACM_Custom implements INodeType {
     customEndpoint: true,
   });
 
-  methods = makeMethods();
-  execute = makeExecute();
+  methods = makeMethods({ fetch: true });
+  execute = makeExecute({ fetch: true });
 }

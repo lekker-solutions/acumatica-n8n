@@ -11,8 +11,12 @@ REST API. It ships three nodes plus an OAuth2 credential.
 
 ```bash
 npm install          # n8n-workflow (types) + gulp + typescript; no runtime deps
-npm run build        # tsc -> dist/, then gulp copies acu.png into each node dir
+npm run build        # tsc -> dist/, precompile per-entity caches, gulp copies assets
 ```
+
+Run build/verify from the repo root. `npm run build` runs `tsc`, then
+`scripts/precompile.js` (bakes each Default node's `cache.json` from its bundled swagger),
+then gulp (copies `acu.png` + the swaggers into the dist node dirs).
 
 Offline structural check of the builder (uses a bundled swagger as the spec):
 
@@ -20,8 +24,9 @@ Offline structural check of the builder (uses a bundled swagger as the spec):
 node -e '
 const b = require("./dist/builder/index.js");
 const doc = require("./src/nodes/ACM_Default_25_200_001/swagger.json");
-console.log(b.extractResources(doc).length);           // 119
-console.log(b.expandColumns(doc, "SalesOrder").length); // 72
+const cache = b.buildCache(doc);
+console.log(cache.resources.length);            // 119
+console.log(cache.fields.SalesOrder.length);    // 72
 '
 ```
 
@@ -31,41 +36,47 @@ a Get List + Create/Update round-trips.
 
 ## Architecture
 
-The nodes are **programmatic** (an `execute()` method) and generate their UI **dynamically** at
-design-time — there is no third-party OpenAPI builder and no runtime dependency.
+The nodes are **programmatic** (an `execute()` method) and generate their UI from the Acumatica
+swagger — there is no third-party OpenAPI builder and no runtime dependency. The schema source
+is split by node: the two `Default` nodes use a **build-time precomputed cache** (instant,
+offline); the custom node **fetches the swagger live** at design-time.
 
 ```
 src/
   credentials/AcumaticaOAuth2Api.credentials.ts   OAuth2 (authorizationCode); base url + tenant
   builder/                                         the whole swagger -> n8n engine
     types.ts        minimal local swagger interfaces (no openapi-types)
-    swagger.ts      fetchSwagger(): authenticated GET of .../swagger.json, in-process cache,
-                    bundled-doc fallback; entityApiBase() builds the REST base URL
+    swagger.ts      fetchSwagger(): authenticated GET of .../swagger.json, in-process cache;
+                    entityApiBase() builds the REST base URL
     resources.ts    extractResources(): entity names from path keys; startCase()
-    operations.ts   the 8 operation options + the method/path/body routing table
-    schema.ts       resolveSchema() ($ref + allOf), describeEntity()/expandColumns()
-                    (value-wrappers -> scalar columns; nested object/array -> JSON columns)
+    operations.ts   the 6 operation options + the method/path/body routing table
+    schema.ts       resolveSchema() ($ref + allOf), describeEntity() -> EntityField[];
+                    fieldsToColumns()/expandColumns() (scalars -> columns, nested -> JSON columns)
+    cache.ts        buildCache(doc): { resources, actions, fields } — the precompute payload
     actions.ts      extractActions(): named POST workflow actions per entity
     body.ts         assembleEntityBody()/assembleActionBody(): re-wrap scalars as {value:x},
                     pass nested JSON through; actions -> {entity, parameters}
-    node.ts         makeDescription()/makeMethods()/makeExecute() — shared by all nodes
+    node.ts         SchemaSource (cache | fetch) + getProvider();
+                    makeDescription()/makeMethods()/makeExecute() — shared by all nodes
     index.ts        public exports
   nodes/
-    ACM_Default_24_200_001/  Default/24.200.001 — dynamic fetch, bundled swagger.json fallback
-    ACM_Default_25_200_001/  Default/25.200.001 — dynamic fetch, bundled swagger.json fallback
-    ACM_Custom/              user supplies Endpoint Name + Version; dynamic only, no bundle
+    ACM_Default_24_200_001/  Default/24.200.001 — precomputed cache.json (built from swagger.json)
+    ACM_Default_25_200_001/  Default/25.200.001 — precomputed cache.json (built from swagger.json)
+    ACM_Custom/              user supplies Endpoint Name + Version; dynamic fetch, no bundle
+scripts/precompile.js                              build step: buildCache() -> dist .../cache.json
 ```
 
 ### How the UI is built
 
-- **Resource** and **Action** are `loadOptions` dropdowns; **Fields** is a `resourceMapper`. Each
-  calls `fetchSwagger()` and expands only the selected entity, so node startup is cheap and the
-  editor payload stays small. The swagger is fetched from the live instance
-  (`{base}/entity/{name}/{version}/swagger.json`) using the node's OAuth2 credential and cached
-  per-URL in-process.
-- The two `Default` nodes pass their committed `swagger.json` as a fallback used when the live
-  fetch fails (offline / no creds yet). The custom-endpoint node has no fallback and surfaces a
-  clear error if it cannot fetch.
+- **Resource** and **Action** are `loadOptions` dropdowns; **Fields** is a `resourceMapper`. A
+  `SchemaSource` (in `node.ts`) decides where the schema comes from:
+  - **Default nodes** (`{ cache }`): load the precomputed `cache.json` synchronously — no network,
+    no swagger parse. Generated at build time by `scripts/precompile.js` from the committed
+    `swagger.json`; falls back to `buildCache(swagger.json)` on the fly if `cache.json` is absent
+    (e.g. `npm run dev`, which skips precompile).
+  - **Custom node** (`{ fetch: true }`): calls `fetchSwagger()` — authenticated GET of
+    `{base}/entity/{name}/{version}/swagger.json`, cached per-URL in-process — and expands the
+    selected entity. Surfaces a clear error if it cannot fetch.
 - n8n cannot inject `fixedCollection` sub-trees at runtime, so **nested collections**
   (`Details`, addresses) are exposed as **JSON columns** inside the resourceMapper, while
   top-level scalars become individual mapped fields. This is a deliberate trade-off for fast,
@@ -73,9 +84,10 @@ src/
 
 ### Operations (per entity)
 
-Get List, Get by Keys (`/{ids}`), Get by ID (`/{id}`), Create/Update (PUT), Delete by Keys,
-Delete by ID, Invoke Action (`POST /{Entity}/{ActionName}`), Attach File
-(`PUT /{Entity}/{ids}/files/{filename}`, binary from an input binary field).
+Get List, Get (`/{recordId}`), Create/Update (PUT), Delete (`/{recordId}`), Invoke Action
+(`POST /{Entity}/{ActionName}`), Attach File (`PUT /{Entity}/{recordId}/files/{filename}`, binary
+from an input binary field). Get and Delete take one **Record ID or Keys** field that serves both
+the `/{id}` (GUID) and `/{ids}` (slash-delimited keys) path forms.
 
 ### Endpoint customization
 
