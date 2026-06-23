@@ -138,13 +138,24 @@ function properties(config: NodeConfig): INodeProperties[] {
       displayOptions: { show: { operation: ['attachFile'] } },
     },
     {
-      displayName: 'Input Binary Field',
+      displayName: 'File ID',
+      name: 'fileId',
+      type: 'string',
+      default: '',
+      required: true,
+      placeholder: '9be45eb7-f97d-400b-96a5-1c4cf82faa96',
+      description: "The GUID of the file (the `id` from a record's expanded files list)",
+      displayOptions: { show: { operation: ['downloadFile'] } },
+    },
+    {
+      displayName: 'Binary Field',
       name: 'binaryPropertyName',
       type: 'string',
       default: 'data',
       required: true,
-      description: 'The name of the input binary field containing the file to upload',
-      displayOptions: { show: { operation: ['attachFile'] } },
+      description:
+        'For Attach File, the input binary field to upload; for Download File, the output field to store the file in',
+      displayOptions: { show: { operation: ['attachFile', 'downloadFile'] } },
     },
     {
       displayName: 'Action Name',
@@ -291,6 +302,9 @@ export function makeExecute(source: SchemaSource) {
         if (operation === 'invokeAction') {
           params.actionName = this.getNodeParameter('actionName', i) as string;
         }
+        if (operation === 'downloadFile') {
+          params.fileId = this.getNodeParameter('fileId', i) as string;
+        }
 
         const requestOptions: IHttpRequestOptions = {
           method: route.method,
@@ -349,6 +363,30 @@ export function makeExecute(source: SchemaSource) {
           const body = response.body as IDataObject;
           out.push({
             json: body && Object.keys(body).length ? body : { success: true, statusCode: response.statusCode },
+            pairedItem: { item: i },
+          });
+          continue;
+        }
+
+        // Download File: the response is the raw file content; capture it as binary and
+        // recover the filename/MIME type from the response headers.
+        if (operation === 'downloadFile') {
+          const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
+          const response = (await request({
+            ...requestOptions,
+            json: false,
+            encoding: 'arraybuffer',
+            returnFullResponse: true,
+          })) as FullResponse;
+          const buffer = Buffer.from(response.body as ArrayBuffer);
+          const disposition = response.headers['content-disposition'] ?? '';
+          const match = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(disposition);
+          const fileName = match ? decodeURIComponent(match[1]) : undefined;
+          const mimeType = response.headers['content-type']?.split(';')[0] || undefined;
+          const binaryData = await this.helpers.prepareBinaryData(buffer, fileName, mimeType);
+          out.push({
+            json: { fileId: params.fileId, fileName: fileName ?? null, mimeType: mimeType ?? null },
+            binary: { [binaryPropertyName]: binaryData },
             pairedItem: { item: i },
           });
           continue;

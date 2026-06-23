@@ -94,7 +94,8 @@ gulp copies `acu.png`, the `*.node.json` codex files, and the swaggers into the 
 
 Get List, Get (`/{recordId}`), Create/Update (PUT), Delete (`/{recordId}`), Invoke Action
 (`POST /{Entity}/{ActionName}`), Attach File (`PUT /{Entity}/{recordId}/files/{filename}`, binary
-from an input binary field). Get and Delete take one **Record ID or Keys** field that serves both
+from an input binary field), Download File (`GET /files/{fileId}`, returns binary; file IDs come
+from a record's `files[]` via `$expand=files`). Get and Delete take one **Record ID or Keys** field that serves both
 the `/{id}` (GUID) and `/{ids}` (slash-delimited keys) path forms; path segments are
 URL-encoded per key (the slash separators are preserved).
 
