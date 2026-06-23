@@ -1,6 +1,7 @@
 import {
   NodeApiError,
   NodeConnectionTypes,
+  sleep,
   type IDataObject,
   type IExecuteFunctions,
   type IHttpRequestOptions,
@@ -273,7 +274,6 @@ export function makeExecute(source: SchemaSource) {
 
     const request = (options: IHttpRequestOptions) =>
       this.helpers.httpRequestWithAuthentication.call(this, CRED, options);
-    const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
     for (let i = 0; i < items.length; i++) {
       try {
@@ -343,7 +343,7 @@ export function makeExecute(source: SchemaSource) {
         if (operation === 'invokeAction') {
           let response = (await request({ ...requestOptions, returnFullResponse: true })) as FullResponse;
           for (let polls = 0; response.statusCode === 202 && response.headers.location && polls < 60; polls++) {
-            await wait(1000);
+            await sleep(1000);
             response = (await request({ method: 'GET', url: response.headers.location, json: true, returnFullResponse: true })) as FullResponse;
           }
           const body = response.body as IDataObject;

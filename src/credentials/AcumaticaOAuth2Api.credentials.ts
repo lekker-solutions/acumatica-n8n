@@ -9,6 +9,7 @@ export class AcumaticaOAuth2Api implements ICredentialType {
   name = 'acumaticaOAuth2Api';
   displayName = 'Acumatica OAuth2 API';
   documentationUrl = 'https://help.acumatica.com/';
+  icon = 'file:acu.png' as const;
   extends = ['oAuth2Api'];
 
   properties: INodeProperties[] = [
@@ -50,14 +51,18 @@ export class AcumaticaOAuth2Api implements ICredentialType {
       displayName: 'Authorization URL',
       name: 'authUrl',
       type: 'hidden',
-      default: '={{$credentials.url}}/identity/connect/authorize',
+      // In the credential modal, sibling fields are referenced via $self (not $credentials,
+      // which is only populated when a node uses the credential). Trim a trailing slash.
+      default:
+        '={{$self["url"].endsWith("/") ? $self["url"].slice(0, -1) : $self["url"]}}/identity/connect/authorize',
       required: true,
     },
     {
       displayName: 'Access Token URL',
       name: 'accessTokenUrl',
       type: 'hidden',
-      default: '={{$credentials.url}}/identity/connect/token',
+      default:
+        '={{$self["url"].endsWith("/") ? $self["url"].slice(0, -1) : $self["url"]}}/identity/connect/token',
       required: true,
     },
     {

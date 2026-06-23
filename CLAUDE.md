@@ -10,13 +10,18 @@ REST API. It ships three nodes plus an OAuth2 credential.
 ## Build & verify
 
 ```bash
-npm install          # n8n-workflow (types) + gulp + typescript; no runtime deps
+npm install          # n8n-workflow (types) + gulp + typescript + eslint; no runtime deps
 npm run build        # tsc -> dist/, precompile per-entity caches, gulp copies assets
+npm run lint         # @n8n/eslint-plugin-community-nodes (n8n verification ruleset)
 ```
 
 Run build/verify from the repo root. `npm run build` runs `tsc`, then
 `scripts/precompile.js` (bakes each Default node's `cache.json` from its bundled swagger),
 then gulp (copies `acu.png` + the swaggers into the dist node dirs).
+
+`npm run lint` runs n8n's community-node verification ruleset (flat config in
+`eslint.config.mjs`). `icon-validation` is disabled for `*.node.ts` because the nodes build
+their `description` via the shared `makeDescription()` factory, which that rule cannot inspect.
 
 Offline structural check of the builder (uses a bundled swagger as the spec):
 

@@ -30,16 +30,15 @@ Uses OAuth 2.0 (Authorization Code). Register the application in Acumatica under
 
 ## Development
 
-See [CLAUDE.md](./CLAUDE.md) for architecture details.
+See [DEVELOPING.md](./DEVELOPING.md) for the full build, local-n8n, and live-test guide, and
+[CLAUDE.md](./CLAUDE.md) for architecture details.
 
 ```bash
 npm install      # dev tooling only; the package has no runtime dependencies
 npm run build    # tsc -> dist/, precompile schema caches, copy assets
-npm run dev       # tsc --watch
+npm run lint     # n8n community-node verification ruleset
+npm run dev      # tsc --watch
 ```
-
-To test against a real instance, link the package into a local n8n
-(`npm link` / community-node install from a local path) and add a node.
 
 ## License
 

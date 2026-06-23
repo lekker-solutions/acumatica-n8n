@@ -11,6 +11,10 @@ function buildIcons() {
     gulp.src('src/nodes/acu.png')
         .pipe(gulp.dest('dist/nodes/ACM_Custom'));
 
+    // Credential icon (lives beside the credential source so the linter can resolve it).
+    gulp.src('src/credentials/acu.png')
+        .pipe(gulp.dest('dist/credentials'));
+
     // Ship the codex files so the editor shows a docs link and categories per node.
     gulp.src('src/nodes/**/*.node.json')
         .pipe(gulp.dest('dist/nodes'));
