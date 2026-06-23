@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-acumatica",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "n8n community nodes for Acumatica ERP API",
   "license": "MIT",
   "homepage": "https://github.com/lekker-solutions/n8n-nodes-acumatica",
