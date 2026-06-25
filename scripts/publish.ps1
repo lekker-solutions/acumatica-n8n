@@ -8,7 +8,11 @@
   (or bump it first with -Version), then creates and pushes a matching git tag (vX.Y.Z).
 
   Steps: verify clean main -> pull -> (optional bump+commit+push) -> npm login if needed
-  -> lint -> build -> npm publish -> git tag -> git push tag.
+  -> lint -> build -> npm publish -> git tag -> git push tag -> GitHub Release.
+
+  The GitHub Release body is taken from the matching "## [x.y.z]" section in
+  CHANGELOG.md, so rename the "## [Unreleased]" heading to the version you are
+  releasing before running this (and add the dated compare link).
 
 .PARAMETER Version
   Optional. A semver string (e.g. 0.3.0) or an npm keyword (patch|minor|major).
@@ -105,3 +109,26 @@ if ($DryRun) {
 Exec git tag $tag
 Exec git push origin $tag
 Write-Host "Published $pkgVersion and pushed tag $tag." -ForegroundColor Green
+
+# 9. Publish a GitHub Release from the matching CHANGELOG section (best-effort).
+#    Pulls the body between "## [x.y.z]" and the next "## [" heading.
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+  $notes = $null
+  if (Test-Path CHANGELOG.md) {
+    $changelog = Get-Content CHANGELOG.md -Raw
+    $m = [regex]::Match($changelog, "(?ms)^## \[$([regex]::Escape($pkgVersion))\].*?\n(.*?)(?=^## \[|\z)")
+    if ($m.Success) { $notes = $m.Groups[1].Value.Trim() }
+  }
+  if (-not $notes) {
+    Write-Host "No CHANGELOG section for $pkgVersion; creating release with auto-generated notes." -ForegroundColor Yellow
+    Exec gh release create $tag --title $tag --generate-notes
+  } else {
+    $notesFile = New-TemporaryFile
+    Set-Content -Path $notesFile -Value $notes -Encoding utf8
+    Exec gh release create $tag --title $tag --notes-file $notesFile
+    Remove-Item $notesFile -Force
+  }
+  Write-Host "Created GitHub Release $tag." -ForegroundColor Green
+} else {
+  Write-Host "gh CLI not found; skipped GitHub Release. Create it manually from tag $tag." -ForegroundColor Yellow
+}

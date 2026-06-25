@@ -115,6 +115,7 @@ and the **Binary Field** containing the file.
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
 - [Acumatica contract-based REST API documentation](https://help.acumatica.com/)
 - [Repository & issues](https://github.com/lekker-solutions/n8n-nodes-acumatica)
+- [Changelog](./CHANGELOG.md)
 
 ## Development
 
