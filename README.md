@@ -10,7 +10,7 @@ your endpoint publishes — no per-entity configuration required.
 
 [Installation](#installation) · [Nodes](#nodes) · [Operations](#operations) ·
 [Credentials](#credentials) · [Usage](#usage) · [Compatibility](#compatibility) ·
-[Resources](#resources)
+[Changelog](#changelog) · [Resources](#resources)
 
 ## Installation
 
@@ -110,24 +110,17 @@ and the **Binary Field** containing the file.
 - Tested against Acumatica **2024 R2** and **2025 R2** (the two Default endpoints). Other versions
   and custom endpoints work through the **Custom Endpoint** node.
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for the release history, or the
+[GitHub Releases](https://github.com/lekker-solutions/n8n-nodes-acumatica/releases) page.
+
 ## Resources
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
 - [Acumatica contract-based REST API documentation](https://help.acumatica.com/)
 - [Repository & issues](https://github.com/lekker-solutions/n8n-nodes-acumatica)
-- [Changelog](./CHANGELOG.md)
-
-## Development
-
-See [DEVELOPING.md](./DEVELOPING.md) for the build, local-n8n, and live-test guide, and
-[CLAUDE.md](./CLAUDE.md) for architecture details.
-
-```bash
-npm install      # dev tooling only; the package has no runtime dependencies
-npm run build    # tsc -> dist/, precompile schema caches, copy assets
-npm run lint     # n8n community-node verification ruleset
-npm run dev      # tsc --watch
-```
+- [Developing this package](./DEVELOPING.md) · [architecture notes](./CLAUDE.md)
 
 ## License
 
