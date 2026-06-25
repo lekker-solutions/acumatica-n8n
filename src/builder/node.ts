@@ -284,6 +284,7 @@ export function makeDescription(config: NodeConfig): INodeTypeDescription {
     subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
     description: config.description,
     defaults: { name: 'Acumatica' },
+    usableAsTool: true,
     inputs: [NodeConnectionTypes.Main],
     outputs: [NodeConnectionTypes.Main],
     credentials: [{ name: CRED, required: true }],
