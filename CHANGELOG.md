@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-06-25
+
 ### Added
 
 - **Custom (non-contract) fields** on Create/Update and Invoke Action. A new
@@ -33,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Default nodes and a live fetch for the Custom node.
 - Updated the OAuth2 credential to respect the configured OAuth flow.
 
-[Unreleased]: https://github.com/lekker-solutions/n8n-nodes-acumatica/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/lekker-solutions/n8n-nodes-acumatica/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/lekker-solutions/n8n-nodes-acumatica/releases/tag/v0.2.5
 [0.2.0]: https://github.com/lekker-solutions/n8n-nodes-acumatica/releases/tag/v0.2.0
 [0.1.4]: https://github.com/lekker-solutions/n8n-nodes-acumatica/releases/tag/v0.1.4
