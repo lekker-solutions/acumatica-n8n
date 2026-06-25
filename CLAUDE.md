@@ -60,7 +60,8 @@ src/
     cache.ts        buildCache(doc): { resources, actions, fields } — the precompute payload
     actions.ts      extractActions(): named POST workflow actions per entity
     body.ts         assembleEntityBody()/assembleActionBody(): re-wrap scalars as {value:x},
-                    pass nested JSON through; actions -> {entity, parameters}
+                    pass nested JSON through; actions -> {entity, parameters}; buildCustom()
+                    emits the custom-field block { custom: { View: { Field: {type,value} } } }
     node.ts         SchemaSource (cache | fetch) + getProvider();
                     makeDescription()/makeMethods()/makeExecute() — shared by all nodes
     index.ts        public exports
@@ -98,6 +99,12 @@ from an input binary field), Download File (`GET /files/{fileId}`, returns binar
 from a record's `files[]` via `$expand=files`). Get and Delete take one **Record ID or Keys** field that serves both
 the `/{id}` (GUID) and `/{ids}` (slash-delimited keys) path forms; path segments are
 URL-encoded per key (the slash separators are preserved).
+
+**Custom (non-contract) fields** are handled outside the resourceMapper, since they are not in
+the swagger/cache: a **Custom Fields** collection (View / Field / Type / Value) on Create/Update
+and Invoke Action assembles the `custom` block in the entity body (type drives JSON coercion);
+the **`$custom`** query param reads them back. This targets top-level custom fields — for one
+nested in a linked/detail entity, include a `custom` block inside that entity's JSON column.
 
 `execute()` runs per input item inside a try/catch that honors `continueOnFail()` and otherwise
 throws `NodeApiError`. Get List supports **Return All** (pages `$top`/`$skip` until a short

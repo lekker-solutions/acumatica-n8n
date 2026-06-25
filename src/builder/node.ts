@@ -18,7 +18,7 @@ import { extractResources } from './resources';
 import { extractActions } from './actions';
 import { describeEntity, fieldsToColumns, type EntityField } from './schema';
 import { OPERATION_OPTIONS, ROUTES, type OperationValue } from './operations';
-import { assembleActionBody, assembleEntityBody } from './body';
+import { assembleActionBody, assembleEntityBody, type CustomEntry } from './body';
 import { entityApiBase, fetchSwagger } from './swagger';
 import type { SchemaCache } from './cache';
 
@@ -194,6 +194,53 @@ function properties(config: NodeConfig): INodeProperties[] {
       displayOptions: { show: { operation: ['upsert', 'invokeAction'] } },
     },
     {
+      displayName: 'Custom Fields',
+      name: 'customFields',
+      type: 'fixedCollection',
+      typeOptions: { multipleValues: true },
+      placeholder: 'Add Custom Field',
+      default: {},
+      description:
+        'Custom (non-contract) fields to set, addressed by their Acumatica data view and field name',
+      displayOptions: { show: { operation: ['upsert', 'invokeAction'] } },
+      options: [
+        {
+          name: 'field',
+          displayName: 'Custom Field',
+          values: [
+            {
+              displayName: 'View Name',
+              name: 'view',
+              type: 'string',
+              default: '',
+              required: true,
+              placeholder: 'ItemSettings',
+              description: 'The data view the field belongs to (Inspect Element → View Name)',
+            },
+            {
+              displayName: 'Field Name',
+              name: 'field',
+              type: 'string',
+              default: '',
+              required: true,
+              placeholder: 'UsrRepairItemType',
+              description:
+                'The field name (Inspect Element → Data Field); for a user-defined field use Attribute<AttributeID>',
+            },
+            {
+              displayName: 'Type',
+              name: 'type',
+              type: 'string',
+              default: 'CustomStringField',
+              description:
+                'Acumatica custom field type token, e.g. CustomStringField, CustomDecimalField, CustomBooleanField, CustomDateTimeField',
+            },
+            { displayName: 'Value', name: 'value', type: 'string', default: '' },
+          ],
+        },
+      ],
+    },
+    {
       displayName: 'Return All',
       name: 'returnAll',
       type: 'boolean',
@@ -221,7 +268,7 @@ function properties(config: NodeConfig): INodeProperties[] {
         { displayName: 'Filter ($filter)', name: '$filter', type: 'string', default: '', description: 'Conditions that determine which records are selected' },
         { displayName: 'Select ($select)', name: '$select', type: 'string', default: '', description: 'The fields of the entity to return' },
         { displayName: 'Expand ($expand)', name: '$expand', type: 'string', default: '', description: 'Linked and detail entities to expand (required to return nested entities)' },
-        { displayName: 'Custom ($custom)', name: '$custom', type: 'string', default: '', description: 'Fields not defined in the contract to return' },
+        { displayName: 'Custom ($custom)', name: '$custom', type: 'string', default: '', description: 'Custom (non-contract) fields to return, e.g. ItemSettings.UsrRepairItemType (top-level) or Document/DocumentSettings.UsrField (detail)' },
       ],
     },
   ];
@@ -322,12 +369,14 @@ export function makeExecute(source: SchemaSource) {
 
         if (route.bodyMode === 'entity') {
           const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
-          requestOptions.body = assembleEntityBody(provider.fields(resource), mapped);
+          const custom = ((this.getNodeParameter('customFields', i, {}) as IDataObject).field as CustomEntry[]) ?? [];
+          requestOptions.body = assembleEntityBody(provider.fields(resource), mapped, custom);
         } else if (route.bodyMode === 'action') {
           const mapped = (this.getNodeParameter('fields.value', i, {}) as IDataObject) ?? {};
+          const custom = ((this.getNodeParameter('customFields', i, {}) as IDataObject).field as CustomEntry[]) ?? [];
           let parameters = this.getNodeParameter('parameters', i, {}) as IDataObject | string;
           if (typeof parameters === 'string') parameters = parameters.trim() ? JSON.parse(parameters) : {};
-          requestOptions.body = assembleActionBody(provider.fields(resource), mapped, parameters as IDataObject);
+          requestOptions.body = assembleActionBody(provider.fields(resource), mapped, parameters as IDataObject, custom);
         } else if (route.bodyMode === 'binary') {
           const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
           requestOptions.body = await this.helpers.getBinaryDataBuffer(i, binaryPropertyName);
