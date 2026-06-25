@@ -7,12 +7,14 @@
   Run manually from anywhere. Publishes the version currently in package.json
   (or bump it first with -Version), then creates and pushes a matching git tag (vX.Y.Z).
 
-  Steps: verify clean main -> pull -> (optional bump+commit+push) -> npm login if needed
-  -> lint -> build -> npm publish -> git tag -> git push tag -> GitHub Release.
+  Steps: verify clean main -> pull -> (optional bump) -> promote CHANGELOG
+  -> commit+push release prep -> npm login if needed -> lint -> build
+  -> npm publish -> git tag -> git push tag -> GitHub Release.
 
-  The GitHub Release body is taken from the matching "## [x.y.z]" section in
-  CHANGELOG.md, so rename the "## [Unreleased]" heading to the version you are
-  releasing before running this (and add the dated compare link).
+  The CHANGELOG "## [Unreleased]" section is promoted to the released version
+  automatically (dated, with a fresh empty Unreleased section left above and the
+  compare links rewritten). The GitHub Release body is then taken from that
+  "## [x.y.z]" section. Just keep adding notes under "## [Unreleased]" as you work.
 
 .PARAMETER Version
   Optional. A semver string (e.g. 0.3.0) or an npm keyword (patch|minor|major).
@@ -55,6 +57,45 @@ function Exec {
   if ($LASTEXITCODE -ne 0) { throw "'$File $($CmdArgs -join ' ')' exited with code $LASTEXITCODE" }
 }
 
+# Promote CHANGELOG.md "## [Unreleased]" to "## [<version>] - <date>", leaving a fresh
+# empty Unreleased section above and rewriting the compare links. Idempotent: returns
+# $false (no change) if the version section already exists or there is nothing to promote.
+function Promote-Changelog {
+  param([Parameter(Mandatory)][string]$Version)
+
+  if (-not (Test-Path CHANGELOG.md)) { Write-Host 'No CHANGELOG.md; skipping promotion.' -ForegroundColor Yellow; return $false }
+  $content = Get-Content CHANGELOG.md -Raw
+
+  if ($content -match "(?m)^## \[$([regex]::Escape($Version))\]") {
+    Write-Host "CHANGELOG already has a [$Version] section; leaving it as is." -ForegroundColor Yellow
+    return $false
+  }
+  if ($content -notmatch '(?m)^## \[Unreleased\]\s*$') {
+    Write-Host 'No "## [Unreleased]" heading to promote; skipping.' -ForegroundColor Yellow
+    return $false
+  }
+
+  $date = Get-Date -Format 'yyyy-MM-dd'
+
+  # Insert the dated version heading below a now-empty Unreleased section; existing
+  # Unreleased bullets fall under the new version heading.
+  $content = $content -replace '(?m)^## \[Unreleased\][ \t]*$', "## [Unreleased]`n`n## [$Version] - $date"
+
+  # Rewrite the link footer: point Unreleased at the new tag and add the version's tag link.
+  $link = [regex]::Match($content, '(?m)^\[Unreleased\]:\s*(?<base>.*?)/compare/v[\d.]+\.\.\.HEAD\s*$')
+  if ($link.Success) {
+    $base = $link.Groups['base'].Value
+    $content = $content -replace '(?m)^\[Unreleased\]:\s*.*?/compare/v[\d.]+\.\.\.HEAD\s*$',
+      "[Unreleased]: $base/compare/v$Version...HEAD`n[$Version]: $base/releases/tag/v$Version"
+  } else {
+    Write-Host 'Could not find the [Unreleased] compare link to rewrite; add the version link manually.' -ForegroundColor Yellow
+  }
+
+  Set-Content -Path CHANGELOG.md -Value $content -NoNewline -Encoding utf8
+  Write-Host "Promoted CHANGELOG [Unreleased] -> [$Version] - $date." -ForegroundColor Green
+  return $true
+}
+
 # Always operate from the repo root (parent of this scripts/ dir).
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
@@ -66,18 +107,25 @@ if (git status --porcelain) { throw "Working tree is not clean. Commit or stash 
 # 2. Sync with origin.
 Exec git pull --ff-only
 
-# 3. Optional version bump (committed and pushed before publishing).
+# 3. Optional version bump.
 if ($Version) {
   Exec npm version $Version --no-git-tag-version
-  $bumped = (Get-Content package.json -Raw | ConvertFrom-Json).version
-  Exec git add package.json package-lock.json
-  Exec git commit -m "Release $bumped"
-  Exec git push origin main
 }
 
 $pkgVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
 $tag = "v$pkgVersion"
 Write-Host "Releasing $tag" -ForegroundColor Cyan
+
+# 3a. Promote the CHANGELOG, then commit and push release prep (bump and/or changelog).
+$changelogPromoted = Promote-Changelog -Version $pkgVersion
+$prep = @()
+if ($Version)           { $prep += 'package.json', 'package-lock.json' }
+if ($changelogPromoted) { $prep += 'CHANGELOG.md' }
+if ($prep.Count) {
+  Exec git add @prep
+  Exec git commit -m "Release $pkgVersion"
+  Exec git push origin main
+}
 
 # 4. Refuse to clobber an existing tag.
 if (git tag -l $tag)                  { throw "Tag $tag already exists locally." }
